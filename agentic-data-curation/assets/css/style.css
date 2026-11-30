@@ -1808,3 +1808,6 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 
 .brand-logo { width: 30px; height: 30px; flex: none; display: block; }
 .v2 .brand .brand-logo { width: 34px; height: 34px; }
+
+.loopd .ld-thumbs { justify-self: center; justify-content: center; }
+.v2 .faq details p { max-width: none; margin-right: 44px; }
