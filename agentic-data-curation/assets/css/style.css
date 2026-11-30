@@ -1786,22 +1786,16 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 
 .chg tbody tr { cursor: default; }
 
-/* loop laid out as one horizontal row across the section: 1 -> [2 -> 3 -> 4] -> best policy */
-@media (min-width: 1100px) {
-  .loopd { display: grid; grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 3.7fr) auto auto; align-items: center; gap: 0 10px; }
-  .loopd .ld-down { transform: rotate(-90deg); margin: 0; }
-  .loopd .ld-1 + .ld-down { margin: 0; }
-  .loopd .ld-card { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px; }
-  .loopd .ld-1 { width: auto; align-items: start; }
-  .loopd .ld-card h3 { margin: 0 0 6px; font-size: 1.12rem; }
-  .loopd .ld-card p { font-size: 14.5px; }
-  .loopd .ld-nodes { gap: 5px; } .loopd .ld-nodes i { display: none; }
-  .loopd .ld-loop { padding: 40px 18px 22px; }
-  .loopd .ld-cycle, .loopd .ld-ret { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr); }
-  .loopd .ld-arr { width: 34px; }
-  .loopd svg.ld-vis { width: 100%; max-width: 190px; height: auto; }
-  .loopd .ld-out { white-space: nowrap; padding-left: 4px; }
-}
+/* loop: larger step visuals that fill their cards */
+.loopd .ld-vis { height: 92px; margin-top: 16px; }
+.loopd svg.ld-vis { width: 100%; }
+.loopd .ld-thumbs { gap: 14px; }
+.loopd .ld-thumbs span { height: 92px; border-width: 3px; border-radius: 12px; }
+.loopd .ld-thumbs i { width: 24px; height: 24px; font-size: 14px; right: 4px; top: 4px; }
+.loopd .ld-nodes { font-size: 15px; gap: 8px; }
+.loopd .ld-nodes span { padding: 7px 14px; border-radius: 9px; }
+.loopd .ld-nodes i { width: 16px; }
+.loopd .ld-1 { width: min(100%, 900px); padding: 24px 28px; }
 /* contributions: what to contribute, stated plainly */
 .give { background: var(--agent); color: #fff; border-radius: var(--radius); padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 40px); }
 .give-k { margin: 0 0 16px; font-size: 15px; font-weight: 700; opacity: .85; }
@@ -1811,3 +1805,6 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .give span { display: block; margin-top: 6px; font-size: 15px; opacity: .9; line-height: 1.4; }
 .cov-k { margin: 28px 2px 12px; font-size: clamp(1.02rem, 1.4vw, 1.2rem); font-weight: 600; color: var(--ink2); }
 @media (max-width: 760px) { .give ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.brand-logo { width: 30px; height: 30px; flex: none; display: block; }
+.v2 .brand .brand-logo { width: 34px; height: 34px; }
