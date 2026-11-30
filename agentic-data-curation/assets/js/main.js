@@ -134,7 +134,7 @@
         '<div class="p fin"></div>' +
       '</div>' +
       '<div class="db-vals"><div class="fin">' + fmt(r.fin) + '<small>%</small></div><div class="cnt">' + (isMean ? "" : cnt(r.fin, kind)) + '</div>' +
-        '<div class="from">from <b>' + fmt(r.bm) + (r.ddag ? '<sup>‡</sup>' : "") + '</b></div></div>' +
+        '<div class="from">from <b>' + fmt(r.bm) + '</b></div></div>' +
     '</div>';
   }
   /* multi-task settings (paper Table 2 rows, per task as in Table 3); each has its own tab, as does the single-task group */
@@ -201,10 +201,10 @@
       var isM = kind === true;
       var pct = function (v) { return v == null ? "–" : fmt(v) + "%"; };
       var c = function (v) { return v == null ? "" : ' <span class="tc">' + cnt(v, kind) + '</span>'; };
-      var note = r.ddag ? "‡ no benchmark data exist" : "";
+      var note = "";
       showTip('<div class="t">' + esc(r.name) + '</div>' +
         (r.ddag ? "" : '<div class="r"><span><i style="background:var(--before)"></i>Published benchmark data</span><b>' + pct(r.bm) + (isM ? "" : c(r.bm)) + '</b></div>') +
-        '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data' + (r.ddag ? " ‡" : "") + '</span><b>' + pct(r.ini) + (isM ? "" : c(r.ini)) + '</b></div>' +
+        '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data</span><b>' + pct(r.ini) + (isM ? "" : c(r.ini)) + '</b></div>' +
         (note ? '<div class="r" style="opacity:.8"><span>' + esc(note) + '</span></div>' : '') +
         '<div class="r"><span><i style="background:var(--after)"></i>Final code data</span><b>' + pct(r.fin) + (isM ? "" : c(r.fin)) + '</b></div>' +
         '<div class="r"><span><i style="background:var(--expert);opacity:.6;border-radius:2px"></i>Privileged code</span><b>' + pct(r.expert) + '</b></div>', x, y);

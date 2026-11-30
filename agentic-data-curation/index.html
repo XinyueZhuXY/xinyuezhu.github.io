@@ -90,7 +90,7 @@
   </div>
   <div class="legend" style="margin-bottom:12px">
     <span><span class="lg-dot" style="--c:var(--before)"></span>Published benchmark data</span>
-    <span><span class="lg-dd"></span>‡ Initial code data, where no benchmark data exist</span>
+    <span><span class="lg-dd"></span>Initial code data</span>
     <span><span class="lg-dot" style="--c:var(--after)"></span>Final code data</span>
     <span><span class="lg-tick"></span>Privileged code</span>
   </div>
@@ -112,12 +112,9 @@
 <div class="gapc-task"><div class="gapc-name"><em>MimicGen Kitchen</em></div><div class="g-row" style="--a:26.5%;--b:98.0%"><i class="g-band"></i><i class="g-code" style="--c:98.0%"></i><i class="g-code" style="--c:98.6%"></i><i class="g-code" style="--c:98.0%"></i><i class="g-code" style="--c:98.4%"></i><i class="g-pol" style="--c:98.0%;--p:26.5%;--d:0.72s"></i><i class="g-pol" style="--c:98.6%;--p:25.5%;--d:0.78s"></i><i class="g-pol" style="--c:98.0%;--p:11.0%;--d:0.84s"></i><i class="g-pol" style="--c:98.4%;--p:10.5%;--d:0.90s"></i></div><div class="gapc-val"><b class="vp">10.5–26.5%</b><b class="vc">98.0–98.6%</b></div></div>
 <div class="gapc-task gapc-axis"><div></div><div class="gapc-ax"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100%</span></div><div></div></div></div>
     </figure>
-    <div class="reveal gap-side">
-      <div class="gapx">
-        <div class="gapx-row"><span class="gapx-v hl-expert">≥ 97%</span><span class="gapx-l">privileged code</span></div>
-        <div class="gapx-row"><span class="gapx-v hl-before">10<span class="dash">–</span>69%</span><span class="gapx-l">policies trained on its demonstrations</span></div>
-      </div>
-      <p class="gapx-agent">More data or longer training often does not close it.</p>
+    <div class="reveal gap-stats">
+      <div class="gs"><b class="gs-code">≥ 97%</b><span>privileged code</span></div>
+      <div class="gs"><b class="gs-pol">10–69%</b><span>policies trained on its demonstrations</span></div>
     </div>
   </div>
 </section>
@@ -125,7 +122,7 @@
 <section class="block wrap v2-sec" id="method">
   <div class="sec-head reveal">
     <h2>One loop, run by a coding agent.</h2>
-    <p class="lede">Robot learning engineers used to close this gap by hand, over many rounds and days. Here, one <span class="hl-agent">coding agent</span> does the work.</p>
+    <p class="lede">Robot learning engineers used to improve policy success manually, over many rounds and days. Here, one <span class="hl-agent">coding agent</span> does the work.</p>
   </div>
   <div class="loopd reveal">
     <div class="ld-card ld-1"><span class="n">1</span><div><h3>Write privileged code</h3><p>Python organized as a graph of perception and motion modules (<a href="https://arxiv.org/abs/2607.05369" target="_blank" rel="noopener">GaP</a>).</p></div>
