@@ -1668,18 +1668,18 @@ window.FIXES = {
   "devn": 100,
   "media": {
    "before": {
-    "file": "",
-    "poster": "assets/img/ex/plate_before.webp",
-    "ar": "16 / 10",
-    "what": "Left wrist camera view with the initial code: the rack is out of view while the right arm inserts the plate.",
-    "speed": "1x"
+    "file": "assets/media/fixes/insert_plate_before_wrist.mp4",
+    "poster": "assets/media/fixes/insert_plate_before_wrist.jpg",
+    "ar": "16 / 9",
+    "what": "With the initial code data, the policy releases the plate beside the rack and it falls flat. Inset: the left wrist camera view.",
+    "speed": "2.5x"
    },
    "after": {
-    "file": "",
-    "poster": "assets/img/ex/plate_after.webp",
-    "ar": "16 / 10",
-    "what": "Left wrist camera view with the final code: the camera is parked beside the rack and sees the insertion.",
-    "speed": "1x"
+    "file": "assets/media/fixes/insert_plate_after_wrist.mp4",
+    "poster": "assets/media/fixes/insert_plate_after_wrist.jpg",
+    "ar": "16 / 9",
+    "what": "With the final code data, the policy inserts the plate in the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
+    "speed": "2.5x"
    }
   },
   "steps": [
