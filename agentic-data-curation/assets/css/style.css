@@ -1858,3 +1858,5 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .v2 .viz-labels { font-size: clamp(.95rem, 1.25vw, 1.15rem); }
 #traj { max-height: 72vh; }
 @media (max-width: 960px) { .v2 .hero-split { grid-template-columns: minmax(0, 1fr); } }
+/* loop: slightly smaller on desktop so the whole loop fits one screen */
+@media (min-width: 900px) { .loopd { zoom: .86; } .loopd .ld-down { margin: 4px 0; } .loopd .ld-1 + .ld-down { margin-bottom: 22px; } }
