@@ -1850,3 +1850,11 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .v2 .hero-split .subtitle { font-size: clamp(1.12rem, 1.6vw, 1.34rem); }
 .v2 .viz-labels { font-size: clamp(.92rem, 1.15vw, .98rem); gap: 6px 10px; }
 @media (max-width: 960px) { .v2 .hero-split { grid-template-columns: minmax(0, 1fr); } }
+/* first page: wider container, visualization as an equal partner to the headline */
+.v2 .hero-split.wrap, .v2 .nav .wrap { max-width: 1440px; }
+.v2 .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); }
+.v2 .hero-split h1.title { font-size: clamp(2.4rem, 4.55vw, 4.1rem); }
+.v2 .hero-split .zero { font-size: clamp(1.25rem, 2.05vw, 1.875rem); }
+.v2 .viz-labels { font-size: clamp(.95rem, 1.25vw, 1.15rem); }
+#traj { max-height: 72vh; }
+@media (max-width: 960px) { .v2 .hero-split { grid-template-columns: minmax(0, 1fr); } }
