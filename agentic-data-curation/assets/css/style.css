@@ -1811,3 +1811,11 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 
 .loopd .ld-thumbs { justify-self: center; justify-content: center; }
 .v2 .faq details p { max-width: none; margin-right: 44px; }
+/* hero and nav share the sections' width, so the first screen does not stretch on wide monitors */
+.v2 .hero-split.wrap, .v2 .nav .wrap { max-width: 1260px; }
+
+/* with the hero capped, its type stops growing with the viewport */
+.v2 .hero-split h1.title { font-size: clamp(2.2rem, 3.7vw, 2.95rem); }
+.v2 .hero-split .zero { font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
+.v2 .hero-split .subtitle { font-size: clamp(1.05rem, 1.4vw, 1.18rem); }
+.v2 .viz-labels { font-size: clamp(.98rem, 1.3vw, 1.1rem); }
