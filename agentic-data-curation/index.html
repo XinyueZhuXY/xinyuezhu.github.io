@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
 <title>Agentic Data Curation</title>
@@ -208,10 +209,6 @@
       <p>The policy architecture and training algorithm never change. The agent starts from the benchmark’s official recipe and may change only the privileged code that produces the demonstrations, the data, the training length, the saved checkpoint and the actions executed per chunk.</p>
     </details>
     <details>
-      <summary>Could the agent overfit to the evaluation?</summary>
-      <p>The agent develops on its own development scenes. The reported numbers come from separate held-out scenes: it may submit a policy at most three times (five in the multi-task suites), and each submission returns only its success rate.</p>
-    </details>
-    <details>
       <summary>Why not just collect more data or train longer?</summary>
       <p>Because the problem is in the demonstrations themselves. A pause the policy cannot see, or two strategies for the same situation, appears in every demonstration the code produces, however many are collected. On <em>LIBERO-Long</em>, 200k training steps did no better than 100k, so further gains had to come from fixing the code.</p>
     </details>
@@ -268,5 +265,3 @@
 <script src="assets/js/v2.js"></script>
 <script src="assets/js/site.js"></script>
 </div>
-
-</html>
