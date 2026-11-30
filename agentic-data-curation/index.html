@@ -216,10 +216,6 @@
       <p>Because the problem is in the demonstrations themselves. A pause the policy cannot see, or two strategies for the same situation, appears in every demonstration the code produces, however many are collected. On <em>LIBERO-Long</em>, 200k training steps did no better than 100k, so further gains had to come from fixing the code.</p>
     </details>
     <details>
-      <summary>Which tools did the agents rely on?</summary>
-      <p>Agents often ran node-aligned failure analysis, which shows at which step of the code a failed rollout first departs from the demonstrations, before deciding what to change. Noise injection, which records how the code recovers from small execution errors, appears in five of the thirteen final recipes.</p>
-    </details>
-    <details>
       <summary>How much time and money does an improvement run take?</summary>
       <p>Over the ten single-task improvement runs in the paper’s resource table, the agent’s own working time averages about 54 minutes (about $41 at API list prices). All other time in a run is spent waiting for data collection, training and evaluation on the GPUs.</p>
     </details>
