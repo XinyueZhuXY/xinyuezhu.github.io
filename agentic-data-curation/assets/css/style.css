@@ -1843,3 +1843,10 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .v2 #gap .gap-stats, .v2 #gap .gap-stats b, .v2 #gap .gap-stats span { text-align: left; }
 .v2 #gap .gap-stats { align-items: stretch; margin: 0; flex-wrap: nowrap; gap: 0; }
 @media (max-width: 960px) { .v2 #gap .gap-stats { gap: 28px; flex-wrap: wrap; } }
+/* hero text back to its pre-cap size, inside the 1260px container; the text column takes a little more of the split */
+.v2 .hero-split { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: clamp(24px, 3vw, 44px); }
+.v2 .hero-split h1.title { font-size: clamp(2.4rem, 5.4vw, 4.3rem); line-height: 1.02; }
+.v2 .hero-split .zero { font-size: clamp(1.3rem, 2.3vw, 1.875rem); letter-spacing: -.035em; }
+.v2 .hero-split .subtitle { font-size: clamp(1.12rem, 1.6vw, 1.34rem); }
+.v2 .viz-labels { font-size: clamp(.92rem, 1.15vw, .98rem); gap: 6px 10px; }
+@media (max-width: 960px) { .v2 .hero-split { grid-template-columns: minmax(0, 1fr); } }
