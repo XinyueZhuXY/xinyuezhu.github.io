@@ -1675,10 +1675,10 @@ window.FIXES = {
     "speed": "2.5x"
    },
    "after": {
-    "file": "assets/media/fixes/insert_plate_after_wrist.mp4",
-    "poster": "assets/media/fixes/insert_plate_after_wrist.jpg",
+    "file": "assets/media/fixes/insert_plate_after_real.mp4",
+    "poster": "assets/media/fixes/insert_plate_after_real.jpg",
     "ar": "16 / 9",
-    "what": "With the final code data, the policy inserts the plate in the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
+    "what": "On the real robot, zero-shot, a policy trained on the agent-refined code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
     "speed": "2.5x"
    }
   },
