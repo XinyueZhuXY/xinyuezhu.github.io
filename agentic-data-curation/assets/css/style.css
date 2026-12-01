@@ -1874,3 +1874,7 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 /* author names: slightly larger */
 .hero-split .authors { font-size: 17px; line-height: 1.5; color: var(--ink); font-weight: 500; }
 .hero-split .affil { color: var(--ink2); }
+/* logos: larger */
+.logos { gap: 28px; margin-top: 22px; }
+.logos img { height: 42px; }
+.logos .lg-nvidia { height: 34px; }
