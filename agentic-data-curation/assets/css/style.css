@@ -1871,3 +1871,6 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .logos img { display: block; height: 32px; width: auto; }
 .logos .lg-nvidia { height: 26px; }
 @media (max-width: 960px) { .logos { justify-content: center; } }
+/* author names: slightly larger */
+.hero-split .authors { font-size: 17px; line-height: 1.5; color: var(--ink); font-weight: 500; }
+.hero-split .affil { color: var(--ink2); }
