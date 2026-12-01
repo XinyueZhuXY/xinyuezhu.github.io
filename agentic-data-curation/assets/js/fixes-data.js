@@ -1668,15 +1668,15 @@ window.FIXES = {
   "devn": 100,
   "media": {
    "before": {
-    "file": "assets/media/fixes/insert_plate_before_wrist.mp4",
-    "poster": "assets/media/fixes/insert_plate_before_wrist.jpg",
+    "file": "assets/media/fixes/insert_plate_before_real.mp4?v=1201",
+    "poster": "assets/media/fixes/insert_plate_before_real.jpg?v=1201",
     "ar": "16 / 9",
-    "what": "With the initial code data, the policy releases the plate beside the rack and it falls flat. Inset: the left wrist camera view.",
-    "speed": "2.5x"
+    "what": "On the real robot, the policy trained on the initial code data picks up the plate but stalls above the rack and never inserts it. Inset: the left wrist camera.",
+    "speed": "5x"
    },
    "after": {
-    "file": "assets/media/fixes/insert_plate_after_real.mp4",
-    "poster": "assets/media/fixes/insert_plate_after_real.jpg",
+    "file": "assets/media/fixes/insert_plate_after_real.mp4?v=1201",
+    "poster": "assets/media/fixes/insert_plate_after_real.jpg?v=1201",
     "ar": "16 / 9",
     "what": "On the real robot, zero-shot, a policy trained on the agent-refined code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
     "speed": "2.5x"
