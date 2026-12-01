@@ -1759,7 +1759,7 @@ window.FIXES = {
    {
     "title": "1,000 demonstrations",
     "property": "recipe",
-    "what": "Five times the demonstrations from the same code, trained for 70k steps. First held-out submission.",
+    "what": "Five times the demonstrations from the same code, trained for 70k steps.",
     "dev": [
      183,
      200
@@ -1789,7 +1789,7 @@ window.FIXES = {
    {
     "title": "Side view from the left wrist camera",
     "property": "observability",
-    "what": "The right wrist camera cannot see the insertion while the right arm inserts the plate. A new step parks the left wrist camera beside the rack to watch it. Same 1,000 demos count, 50k-step checkpoint. This submission is the final policy.",
+    "what": "The right wrist camera cannot see the insertion while the right arm inserts the plate. A new step parks the left wrist camera beside the rack to watch it. Same 1,000 demos count, 50k-step checkpoint. This is the final policy.",
     "dev": [
      382,
      400
