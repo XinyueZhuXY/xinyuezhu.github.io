@@ -1671,6 +1671,7 @@ window.FIXES = {
     "file": "assets/media/fixes/insert_plate_before_real.mp4?v=1201",
     "poster": "assets/media/fixes/insert_plate_before_real.jpg?v=1201",
     "statnote": "(sim eval)",
+    "badge": "Real world",
     "ar": "16 / 9",
     "what": "On the real robot, the policy trained on the initial code data picks up the plate but stalls above the rack and never inserts it. Inset: the left wrist camera.",
     "speed": "5x"
@@ -1679,6 +1680,7 @@ window.FIXES = {
     "file": "assets/media/fixes/insert_plate_after_real.mp4?v=1201",
     "poster": "assets/media/fixes/insert_plate_after_real.jpg?v=1201",
     "statnote": "(sim eval)",
+    "badge": "Real world",
     "ar": "16 / 9",
     "what": "On the real robot, zero-shot, a policy trained on the agent-refined code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
     "speed": "2.5x"
@@ -1835,6 +1837,7 @@ window.FIXES = {
     "file": "assets/media/fixes/tape_drawer_before_real.mp4?v=1201",
     "poster": "assets/media/fixes/tape_drawer_before_real.jpg?v=1201",
     "statnote": "(sim eval)",
+    "badge": "Real world",
     "ar": "16 / 9",
     "what": "On the real robot, the policy trained on the initial code data pinches the edge of the tape, lifts it just off the table and then stops moving, never carrying it to the drawer. Inset: the right wrist camera.",
     "speed": "4x"
@@ -1843,6 +1846,7 @@ window.FIXES = {
     "file": "assets/media/fixes/tape_drawer_after_real.mp4?v=1201",
     "poster": "assets/media/fixes/tape_drawer_after_real.jpg?v=1201",
     "statnote": "(sim eval)",
+    "badge": "Real world",
     "ar": "16 / 9",
     "what": "On the real robot, zero-shot, the policy trained on the final code data puts the tape in the drawer and pushes it shut. Inset: the right wrist camera.",
     "speed": "2.5x"
