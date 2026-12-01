@@ -1860,3 +1860,7 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 @media (max-width: 960px) { .v2 .hero-split { grid-template-columns: minmax(0, 1fr); } }
 /* loop: slightly smaller on desktop so the whole loop fits one screen */
 @media (min-width: 900px) { .loopd { zoom: .86; } .loopd .ld-down { margin: 4px 0; } .loopd .ld-1 + .ld-down { margin-bottom: 22px; } }
+/* author list */
+.authors .au { white-space: nowrap; }
+.authors sup, .affil sup { font-size: .65em; margin-left: 1px; }
+.hero-split .affil { margin: 2px 0 0; }
