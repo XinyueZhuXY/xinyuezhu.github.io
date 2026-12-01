@@ -1663,8 +1663,8 @@ window.FIXES = {
   }
  },
  "insert_plate": {
-  "summary": "Fewer settle holds, a side view of the insertion from the left wrist camera and ten times the demonstrations take ACT from 16% to 98.5%.",
-  "lead": "Fewer settle holds, a side view of the insertion from the left wrist camera and ten times the demonstrations",
+  "summary": "Fewer settle holds, a side view of the insertion from the left wrist camera and five times the demonstrations take ACT from 16% to 95%.",
+  "lead": "Fewer settle holds, a side view of the insertion from the left wrist camera and five times the demonstrations",
   "devn": 100,
   "media": {
    "before": {
@@ -1789,7 +1789,7 @@ window.FIXES = {
    {
     "title": "Side view from the left wrist camera",
     "property": "observability",
-    "what": "The right wrist camera cannot see the insertion while the right arm inserts the plate. A new step parks the left wrist camera beside the rack to watch it. Same 1,000 demos count, 50k-step checkpoint.",
+    "what": "The right wrist camera cannot see the insertion while the right arm inserts the plate. A new step parks the left wrist camera beside the rack to watch it. Same 1,000 demos count, 50k-step checkpoint. This submission is the final policy.",
     "dev": [
      382,
      400
@@ -1822,36 +1822,6 @@ window.FIXES = {
       ]
      ],
      "caption": "A side_view node added before the insertion"
-    }
-   },
-   {
-    "title": "2,000 demonstrations",
-    "property": "recipe",
-    "what": "Twice the demonstrations from the same code, 63k-step checkpoint. This submission is the final policy.",
-    "dev": [
-     393,
-     400
-    ],
-    "devpct": 98.25,
-    "test": 98.5,
-    "diff": {
-     "file": "jobs 0057_collect, 0067_collect",
-     "lang": "json",
-     "lines": [
-      [
-       " ",
-       "\"graph\": \"v4_side\","
-      ],
-      [
-       "-",
-       "\"n\": 1000"
-      ],
-      [
-       "+",
-       "\"n\": 1000   (collected twice)"
-      ]
-     ],
-     "caption": "2,000 demos from the final code"
     }
    }
   ]

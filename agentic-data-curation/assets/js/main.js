@@ -65,10 +65,10 @@
     function load(v) { if (v.dataset.src && !v.src) { v.src = v.dataset.src; } }
   }
 
-  /* ---------- headline meter: 0 -> 34.5 (published benchmark data) -> 98.2 (final code data) ---------- */
+  /* ---------- headline meter: 0 -> 34.5 (published benchmark data) -> 97.9 (final code data) ---------- */
   var meter = $("#meter");
   if (meter) {
-    var mNum = $(".m-num", meter), B = 34.5, A = 98.2;
+    var mNum = $(".m-num", meter), B = 34.5, A = 97.9;
     var lerp = function (a, b, k) { return a + (b - a) * k; };
     var CB = [210, 102, 47], CA = [31, 138, 91];
     var setM = function (p, done) {
