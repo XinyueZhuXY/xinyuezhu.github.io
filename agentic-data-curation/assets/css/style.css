@@ -1906,3 +1906,10 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 @media (max-width: 560px) { .eyebrow { font-size: 15px; padding: 6px 15px; } }
 .v2 .hero-split .hero p.eyebrow { font-size: 21px; padding: 8px 20px; margin-bottom: 20px; }
 @media (max-width: 560px) { .v2 .hero-split .hero p.eyebrow { font-size: 17px; padding: 6px 16px; } }
+/* "Fully Autonomous" tag: refined pill */
+.v2 .hero-split .hero p.eyebrow {
+  gap: 9px; padding: 8px 18px 8px 14px; font-weight: 650; letter-spacing: -.005em;
+  background: linear-gradient(135deg, var(--agent-soft), color-mix(in srgb, var(--agent-soft) 55%, #fff));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agent) 22%, transparent), 0 1px 2px color-mix(in srgb, var(--agent) 12%, transparent);
+}
+.v2 .hero-split .hero p.eyebrow svg { width: .95em; height: .95em; flex: none; }
