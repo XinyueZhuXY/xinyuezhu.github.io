@@ -1866,3 +1866,8 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .hero-split .affil { margin: 2px 0 0; }
 /* hero links: one centered row under the title + teaser (like robosimstudio.github.io) */
 .hero-split .buttons.hero-links { grid-column: 1 / -1; justify-content: center; margin-top: 8px; }
+/* affiliation logos (hero) */
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 18px; }
+.logos img { display: block; height: 32px; width: auto; }
+.logos .lg-nvidia { height: 26px; }
+@media (max-width: 960px) { .logos { justify-content: center; } }
