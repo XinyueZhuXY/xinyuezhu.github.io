@@ -1929,3 +1929,22 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .v2 #gap .gap-stats span { margin-left: auto; margin-right: auto; }
 .bac-note { display: block; font-size: 11px; opacity: .75; margin-top: 2px; }
 .bac-v .rw { position: absolute; right: 6px; bottom: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.55); padding: 2px 7px; border-radius: 6px; letter-spacing: .01em; }
+/* results board: compact rows on desktop so a whole table fits one screen */
+@media (min-width: 900px) {
+  #results .axis-row, #results .db-row { grid-template-columns: 46px minmax(150px, 240px) 1fr 108px; gap: 12px; }
+  #results .db-row { padding: 3px 0; }
+  #results .db-row .thumb { width: 46px; height: 34px; border-radius: 6px; }
+  #results .db-name { font-size: 14px; line-height: 1.2; }
+  #results .db-meta { font-size: 11.5px; line-height: 1.25; margin-top: 0; }
+  #results .db-row.mean { margin-top: 2px; }
+  #results .board { padding: 4px 22px 10px; }
+  #results .board-head { padding: 8px 0 2px; }
+  #results .sec-head { margin-bottom: 14px; }
+  #results .legend { margin-bottom: 8px !important; }
+}
+@media (min-width: 900px) {
+  #results .axis-row, #results .db-row { grid-template-columns: 46px minmax(150px, 240px) 1fr 190px; }
+  #results .db-vals { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; white-space: nowrap; }
+  #results .db-vals .fin { font-size: 19px; }
+  #results .db-vals .cnt, #results .db-vals .from { font-size: 11.5px; }
+}
