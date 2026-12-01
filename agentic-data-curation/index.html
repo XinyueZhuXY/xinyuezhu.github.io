@@ -220,7 +220,7 @@
     </details>
     <details>
       <summary>Why not just collect more data or train longer?</summary>
-      <p>Because the problem is in the demonstrations themselves. A pause the policy cannot see, or two strategies for the same situation, appears in every demonstration the code produces, however many are collected. On <em>LIBERO-Long</em>, 200k training steps did no better than 100k, so further gains had to come from fixing the code.</p>
+      <p>Because the problem is in the demonstrations themselves. A pause in the code or a jerky, non-smooth trajectory shows up in every demonstration the code produces, and it hurts policy learning no matter how much data you collect. On <em>LIBERO-Long</em>, for example, training for 200k steps did no better than 100k, so the remaining gains had to come from fixing the code.</p>
     </details>
     <details>
       <summary>Can I use it on my own task?</summary>
