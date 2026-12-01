@@ -1901,3 +1901,8 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .hero-split .authors { font-size: 18.5px; }
 .logos img { height: 46px; }
 .logos .lg-nvidia { height: 37px; }
+/* tag: larger, no dot */
+.eyebrow { font-size: 17px; padding: 7px 18px; letter-spacing: 0; }
+@media (max-width: 560px) { .eyebrow { font-size: 15px; padding: 6px 15px; } }
+.v2 .hero-split .hero p.eyebrow { font-size: 21px; padding: 8px 20px; margin-bottom: 20px; }
+@media (max-width: 560px) { .v2 .hero-split .hero p.eyebrow { font-size: 17px; padding: 6px 16px; } }
