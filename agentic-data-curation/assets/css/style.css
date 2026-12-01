@@ -1924,3 +1924,6 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
   font-size: 20px; font-weight: 600; letter-spacing: .01em; text-transform: none; color: var(--agent);
 }
 @media (max-width: 560px) { .v2 .hero-split .hero p.eyebrow.eyebrow-plain { font-size: 17px; margin-bottom: 10px; } }
+/* gap stats: centre both numbers and labels */
+.v2 #gap .gap-stats, .v2 #gap .gap-stats b, .v2 #gap .gap-stats span { text-align: center; }
+.v2 #gap .gap-stats span { margin-left: auto; margin-right: auto; }
