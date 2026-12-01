@@ -1890,3 +1890,8 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .hero-split .subtitle { color: var(--ink3); line-height: 1.55; }
 .eyebrow { text-transform: uppercase; white-space: nowrap; }
 @media (max-width: 560px) { .eyebrow { font-size: 11px; padding: 5px 11px 5px 10px; gap: 6px; letter-spacing: .01em; } }
+.hero-split .subtitle { text-wrap: pretty; max-width: none; }
+@media (max-width: 960px) { .hero-split .subtitle { margin: 0 auto; } }
+.authors a.au { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s, color .2s; }
+.authors a.au:hover, .authors a.au:focus-visible { color: var(--agent); background-size: 100% 1px; }
+@media (min-width: 961px) { .v2 .hero-split { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); } }
