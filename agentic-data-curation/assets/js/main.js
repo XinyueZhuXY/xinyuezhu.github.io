@@ -229,7 +229,7 @@
   });
 
   /* ---------- fixes explorer ---------- */
-  var ORDER = ["insert_plate", "coffee", "put_pot", "square", "three_piece_assembly", "libero6"];
+  var ORDER = ["insert_plate", "coffee", "put_pot", "three_piece_assembly", "libero6"];
   var single = {}; RESULTS.single.rows.forEach(function (r) { single[r.id] = r; });
   /* LIBERO-Long (multi-task SmolVLA) rows: same fields, 50 held-out evaluation scenes per task */
   if (RESULTS.libero) RESULTS.libero.rows.forEach(function (r) {
