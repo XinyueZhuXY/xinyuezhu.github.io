@@ -48,7 +48,7 @@
   var line3 = function (a, b) { var p = proj(a[0], a[1], a[2]), q = proj(b[0], b[1], b[2]); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
 
   /* [text, strand, u, label dx, label dy] */
-  var FLAWS = [["ambiguous strategies", upper, .26, -10, -62], ["large motion", lead, .665, -8, -58], ["uneven speed", lead, .86, 34, -34],
+  var FLAWS = [["ambiguous strategy", upper, .26, -10, -62], ["large motion", lead, .665, -8, -58], ["uneven speed", lead, .86, 34, -34],
                ["pauses", lead, .5, -4, 70], ["no error recovery", outlier, 1, -46, 50]];
   var FIXES = [["consistent strategy", lead, .2, -6, -40], ["smooth motion", lead, .5, 0, -34], ["no pauses", lead, .42, -6, 52],
                ["error recovery", lead, .76, 30, -40]];
