@@ -1918,3 +1918,9 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .logos img { height: 52px; }
 .logos .lg-nvidia { height: 42px; }
 @media (max-width: 560px) { .hero-split .authors { font-size: 18px; } .logos img { height: 44px; } .logos .lg-nvidia { height: 35px; } }
+/* "Fully Autonomous": plain label above the title (no pill) */
+.v2 .hero-split .hero p.eyebrow.eyebrow-plain {
+  display: block; background: none; box-shadow: none; padding: 0; margin: 0 0 14px;
+  font-size: 20px; font-weight: 600; letter-spacing: .01em; text-transform: none; color: var(--agent);
+}
+@media (max-width: 560px) { .v2 .hero-split .hero p.eyebrow.eyebrow-plain { font-size: 17px; margin-bottom: 10px; } }
