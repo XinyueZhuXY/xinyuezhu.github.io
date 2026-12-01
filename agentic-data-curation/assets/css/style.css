@@ -1878,3 +1878,15 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .logos { gap: 28px; margin-top: 22px; }
 .logos img { height: 42px; }
 .logos .lg-nvidia { height: 34px; }
+/* hero: fewer visible words (eyebrow tag instead of a second headline, wider text column) */
+.hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 14px 6px 12px;
+  border-radius: 999px; background: var(--agent-soft);
+  color: var(--agent); font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.eyebrow span { opacity: .5; }
+.hero-split .subtitle { color: var(--ink3); line-height: 1.55; }
+.eyebrow { text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 560px) { .eyebrow { font-size: 11px; padding: 5px 11px 5px 10px; gap: 6px; letter-spacing: .01em; } }
