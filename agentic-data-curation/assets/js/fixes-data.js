@@ -1670,7 +1670,7 @@ window.FIXES = {
    "before": {
     "file": "assets/media/fixes/insert_plate_before_real.mp4?v=1201",
     "poster": "assets/media/fixes/insert_plate_before_real.jpg?v=1201",
-    "statnote": "in simulation, held-out scenes",
+    "statnote": "(simulation eval)",
     "ar": "16 / 9",
     "what": "On the real robot, the policy trained on the initial code data picks up the plate but stalls above the rack and never inserts it. Inset: the left wrist camera.",
     "speed": "5x"
@@ -1678,7 +1678,7 @@ window.FIXES = {
    "after": {
     "file": "assets/media/fixes/insert_plate_after_real.mp4?v=1201",
     "poster": "assets/media/fixes/insert_plate_after_real.jpg?v=1201",
-    "statnote": "in simulation, held-out scenes",
+    "statnote": "(simulation eval)",
     "ar": "16 / 9",
     "what": "On the real robot, zero-shot, a policy trained on the agent-refined code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
     "speed": "2.5x"
