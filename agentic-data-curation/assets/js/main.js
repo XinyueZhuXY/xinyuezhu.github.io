@@ -312,7 +312,7 @@
       : '<div class="bac-none">No recording yet</div>';
     return '<figure class="bac ' + kind + '" style="--ar:' + ((m && m.ar) || '1 / 1') + '"><div class="bac-v">' + vid + '</div>' +
       '<figcaption class="bac-i"><span class="k ' + kind + '">' + lab + '</span>' +
-      '<b class="bac-p">' + fmt(pct) + '%</b><span class="bac-c">' + Math.round(pct * (r.n || 200) / 100) + '/' + (r.n || 200) + '</span></figcaption></figure>';
+      '<b class="bac-p">' + fmt(pct) + '%</b><span class="bac-c">' + Math.round(pct * (r.n || 200) / 100) + '/' + (r.n || 200) + '</span>' + (m && m.statnote ? '<span class="bac-c bac-note">' + esc(m.statnote) + '</span>' : '') + '</figcaption></figure>';
   }
   /* "<what changed> take <policy> from X% to Y%." with X/Y from data.js (paper Table 2) */
   function sumHTML(id) {
