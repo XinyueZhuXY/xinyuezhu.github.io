@@ -306,7 +306,7 @@
       }).join("") + (more ? '<span class="ln gap" data-s="">… ' + more + ' more changed lines</span>' : "") + '</pre></div>';
   }
   function mediaFig(m, kind, r) {
-    var lab = kind === "before" ? "Before" : "After", pct = kind === "before" ? (m && m.src === "bm" ? r.bm : r.ini) : r.fin;
+    var lab = kind === "before" ? (m && m.src === "bm" ? "Benchmark data" : "Before") : "After", pct = kind === "before" ? (m && m.src === "bm" ? r.bm : r.ini) : r.fin;
     var vid = m ? '<video muted loop playsinline preload="none" poster="' + m.poster + '" data-src="' + m.file + '" aria-label="' + esc(m.what) + '"></video>' +
         (m.speed && m.speed !== "1x" ? '<span class="spd">' + esc(m.speed) + '</span>' : "") + (m.badge ? '<span class="rw">' + esc(m.badge) + '</span>' : "")
       : '<div class="bac-none">No recording yet</div>';
