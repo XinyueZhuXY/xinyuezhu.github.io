@@ -1952,3 +1952,6 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 
 /* contribute: links to the repository's guide and task-request form */
 .contrib-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* site-wide scale: everything 95% on desktop (matches the 95% browser zoom the page was tuned at) */
+@media (min-width: 900px) { html { zoom: 0.95; } }
