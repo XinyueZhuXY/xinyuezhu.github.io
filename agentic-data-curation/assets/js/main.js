@@ -249,7 +249,8 @@
   function spark(steps, cur, W, H) {
     W = Math.max(260, Math.round(W)); H = Math.max(170, Math.round(H));
     var nar = W < 520, L = 34, Rr = 10, T = 30, B = 26, P = nar ? 18 : 30;
-    var n = steps.length, xs = function (i) { return L + P + (W - L - Rr - 2 * P) * (n === 1 ? 0.5 : i / (n - 1)); };
+    var ho = steps[steps.length - 1].test, hasHo = ho != null;   /* held-out result of the final policy, drawn as one extra point */
+    var n = steps.length, nx = n + (hasHo ? 1 : 0), xs = function (i) { return L + P + (W - L - Rr - 2 * P) * (nx === 1 ? 0.5 : i / (nx - 1)); };
     var ys = function (v) { return T + (H - T - B) * (1 - v / 100); };
     var s = '<svg class="path-chart" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Success after each change">';
     [0, 25, 50, 75, 100].forEach(function (g) {
@@ -275,6 +276,13 @@
           : '<text x="' + x + '" y="' + (y - (i === cur ? 18 : 14)) + '" class="pc-v' + (on ? "" : " off") + '">' + fmt(st.devpct) + '</text>') +
         '<text x="' + x + '" y="' + (H - 6) + '" class="pc-x' + (i === cur ? " cur" : "") + '">' + (i === 0 ? "start" : i) + '</text></g>';
     });
+    if (hasHo) {
+      var lx = pts[n - 1][0], ly = pts[n - 1][1], hx = xs(n), hy = ys(ho), hon = cur === n - 1;
+      s += '<g class="pc-ho' + (hon ? "" : " off") + '"><line x1="' + lx + '" y1="' + ly + '" x2="' + hx + '" y2="' + hy + '"/>' +
+        '<circle cx="' + hx + '" cy="' + hy + '" r="9" fill="' + (hon ? colorFor(ho) : "var(--line2)") + '"/>' +
+        '<text x="' + hx + '" y="' + (hy - 15) + '" class="pc-v' + (hon ? "" : " off") + '">' + fmt(ho) + '</text>' +
+        '<text x="' + hx + '" y="' + (H - 6) + '" class="pc-x">held-out</text></g>';
+    }
     return s + '</svg>';
   }
   function drawPath() {
