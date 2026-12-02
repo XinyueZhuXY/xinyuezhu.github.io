@@ -1682,7 +1682,7 @@ window.FIXES = {
     "statnote": "(sim eval)",
     "badge": "Real world",
     "ar": "16 / 9",
-    "what": "On the real robot, zero-shot, a policy trained on the agent-refined code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
+    "what": "On the real robot, zero-shot, a policy trained on the final code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
     "speed": "2.5x"
    }
   },

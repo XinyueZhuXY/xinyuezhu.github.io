@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
 <title>Agentic Data Curation</title>
-<meta name="description" content="Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm. Across 11 tasks on 8 benchmarks, average robot policy success rises from 34.5% with the benchmarks’ published data and training recipes to 98.0% with agent-refined data and training recipes.">
+<meta name="description" content="Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm. Across 11 tasks on 8 benchmarks, average robot policy success rises from 34.5% with the benchmarks’ published data and training recipes to 98.0% with Agentic Data Curation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -47,8 +47,8 @@
 </header>
 
 <section class="teaser viz" id="viz" aria-label="Demonstration trajectories">
-  <p class="viz-labels" aria-hidden="true"><span class="l-raw"><i></i>Initial data distribution</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="l-fin"><i></i>Agent-refined data distribution</span></p>
-  <canvas id="traj" role="img" aria-label="Interactive 3D animation, drag to rotate. Points travel along tangled orange robot trajectories in the initial data distribution, stalling and rushing, labelled ambiguous strategy, large motion, uneven speed, pauses and no error recovery. They turn into one smooth green bundle, the agent-refined data distribution, where the points glide, labelled consistent strategy, smooth motion, no pauses and error recovery."></canvas>
+  <p class="viz-labels" aria-hidden="true"><span class="l-raw"><i></i>Before Data Curation</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="l-fin"><i></i>After Data Curation</span></p>
+  <canvas id="traj" role="img" aria-label="Interactive 3D animation, drag to rotate. Points travel along tangled orange robot trajectories in the initial data distribution, stalling and rushing, labelled ambiguous strategy, large motion, uneven speed, pauses and no error recovery. They turn into one smooth green bundle, the data after Data Curation, where the points glide, labelled consistent strategy, smooth motion, no pauses and error recovery."></canvas>
   <p class="viz-cap">Each line is one robot trajectory in the demonstrations. Drag to rotate.</p>
 </section>
 
@@ -64,8 +64,8 @@
 
 <!-- ===================== 2. HEADLINE METER (unchanged) ===================== -->
 <section class="tldr wrap" id="tldr" aria-label="Headline result">
-  <p class="tldr-text reveal">Across 11 tasks on 8 benchmarks, average robot policy success rises from <span class="hl-before">34.5%</span> with the benchmarks’ published data and training recipes to <span class="hl-after">98.0%</span> with agent-refined data and training recipes.</p>
-  <div class="meter" id="meter" role="img" aria-label="Average robot policy success across 11 tasks rises from 34.5% with the benchmarks’ published data and training recipes to 98.0% with agent-refined data and training recipes">
+  <p class="tldr-text reveal">Across 11 tasks on 8 benchmarks, average robot policy success rises from <span class="hl-before">34.5%</span> with the benchmarks’ published data and training recipes to <span class="hl-after">98.0%</span> with Agentic Data Curation.</p>
+  <div class="meter" id="meter" role="img" aria-label="Average robot policy success across 11 tasks rises from 34.5% with the benchmarks’ published data and training recipes to 98.0% with Agentic Data Curation">
     <div class="m-rider" aria-hidden="true"><span class="m-num">98.0</span><span class="m-pct">%</span><span class="m-delta">+63.5 pts</span></div>
     <div class="m-track" aria-hidden="true">
       <i class="m-grid" style="left:25%"></i><i class="m-grid" style="left:50%"></i><i class="m-grid" style="left:75%"></i>
@@ -75,8 +75,8 @@
       <div class="m-head"></div>
     </div>
     <div class="m-labels" aria-hidden="true">
-      <div class="m-lab m-lab-b"><b>34.5%</b><span>Published data &amp; recipe</span></div>
-      <div class="m-lab m-lab-a"><b>98.0%</b><span>Agent-refined data &amp; recipe</span></div>
+      <div class="m-lab m-lab-b"><b>34.5%</b><span>Benchmark data &amp; recipe</span></div>
+      <div class="m-lab m-lab-a"><b>98.0%</b><span>Agentic Data Curation</span></div>
     </div>
   </div>
   <p class="m-foot">11 single tasks, 200 held-out scenes each</p>
@@ -97,7 +97,7 @@
     <button class="seg" id="sort-toggle" aria-pressed="false" style="border:0;font:inherit;font-size:14px;font-weight:600;padding:10px 16px;cursor:pointer;color:var(--ink2)">Sort: paper order</button>
   </div>
   <div class="legend" style="margin-bottom:12px">
-    <span><span class="lg-dot" style="--c:var(--before)"></span>Published benchmark data</span>
+    <span><span class="lg-dot" style="--c:var(--before)"></span>Benchmark data</span>
     <span><span class="lg-dd"></span>Initial code data</span>
     <span><span class="lg-dot" style="--c:var(--after)"></span>Final code data</span>
     <span><span class="lg-tick"></span>Privileged code</span>
@@ -179,7 +179,7 @@
   <div class="give reveal">
     <p class="give-k">What you contribute</p>
     <ul>
-      <li><b>Privileged code</b><span>the final, agent-refined program</span></li>
+      <li><b>Privileged code</b><span>the final program</span></li>
       <li><b>Data</b><span>the final code data</span></li>
       <li><b>Checkpoints</b><span>the final policy</span></li>
       <li><b>Results</b><span>held-out success, before and after</span></li>
@@ -266,7 +266,7 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
 
 <script src="assets/js/data.js?v=1201d"></script>
-<script src="assets/js/fixes-data.js?v=1202a"></script>
+<script src="assets/js/fixes-data.js?v=1202g"></script>
 <script src="assets/js/main.js?v=1202d"></script>
 <script src="assets/js/v2.js?v=1201d"></script>
 <script src="assets/js/site.js?v=1201g"></script>
