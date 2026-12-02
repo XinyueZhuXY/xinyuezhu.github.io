@@ -1929,3 +1929,5 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .v2 #gap .gap-stats span { margin-left: auto; margin-right: auto; }
 .bac-note { display: block; font-size: 11px; opacity: .75; margin-top: 2px; }
 .bac-v .rw { position: absolute; right: 6px; bottom: 6px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.55); padding: 2px 7px; border-radius: 6px; letter-spacing: .01em; }
+
+.path-title .pt-ho { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink3); margin-top: 2px; }

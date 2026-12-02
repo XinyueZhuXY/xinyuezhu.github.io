@@ -318,7 +318,7 @@
   function sumHTML(id) {
     var d = FIXES[id], r = single[id];
     if (!d.lead) return esc(d.summary);
-    return esc(d.lead) + ' take ' + esc(r.policy) + ' from <b class="sum-b">' + fmt(r.ini) + '%</b> to <b class="sum-a">' + fmt(r.fin) + '%</b>.';
+    return esc(d.lead) + ' take ' + esc(r.policy) + ' from <b class="sum-b">' + fmt(r.ini) + '%</b> to <b class="sum-a">' + fmt(r.fin) + '%</b> on held-out scenes.';
   }
   function leftHTML(i) {
     var steps = FIXES[curTask].steps, st = steps[i];
@@ -365,7 +365,8 @@
     var d = FIXES[curTask], r = single[curTask], steps = d.steps, md = d.media || {}, last = steps.length - 1;
     var html = '<div class="ex-grid"><div class="ex-l">' +
         '<div class="ba-row">' + mediaFig(md.before, "before", r) + mediaFig(md.after, "after", r) + '</div>' +
-        '<div class="path-wrap"><div class="path-title"><span>Success after each change <em>(development scenes)</em></span>' +
+        '<div class="path-wrap"><div class="path-title"><span>Success after each change <em>(development scenes)</em>' +
+        (steps[0].test != null && steps[last].test != null ? '<span class="pt-ho">held-out <b style="color:' + colorFor(steps[0].test) + '">' + fmt(steps[0].test) + '%</b> \u2192 <b style="color:' + colorFor(steps[last].test) + '">' + fmt(steps[last].test) + '%</b></span>' : '') + '</span>' +
         '<span class="pt-res"><b style="color:' + colorFor(steps[curStep].devpct) + '">' + fmt(steps[curStep].devpct) + '%</b>' +
         (curStep > 0 ? '<span class="gchip' + (gain(steps, curStep) < 0 ? " neg" : "") + '">' + gainTxt(gain(steps, curStep)) + '</span>' : "") +
         '<span class="pt-n">' + steps[curStep].dev[0] + '/' + steps[curStep].dev[1] + '</span></span></div>' +
