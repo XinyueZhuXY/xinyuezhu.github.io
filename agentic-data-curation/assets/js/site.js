@@ -1,5 +1,5 @@
 /* First-page visualization: demonstrations as 3D robot trajectories with a point travelling along each. The tangled
-   initial data distribution turns into one clean agent-refined bundle. Hand-rolled perspective projection on a
+   initial data distribution turns into one clean final code data bundle. Hand-rolled perspective projection on a
    2D canvas (no WebGL needed); drag to rotate. */
 (function () {
   "use strict";
@@ -27,7 +27,7 @@
   };
   var ease = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); };
   var G = function (u, c, w) { return Math.exp(-Math.pow((u - c) / w, 2)); };
-  /* world point of strand s at progress u; m = 0 code data, m = 1 agent-refined data. x runs start to goal, y is up */
+  /* world point of strand s at progress u; m = 0 code data, m = 1 final code data. x runs start to goal, y is up */
   var P = function (s, u, m, time) {
     var e = Math.sin(Math.PI * u), xc = -1 + 2 * u, base = .45 * (1 - u), rec = s.lp ? G(u, .74, .06) : 0;
     /* refined: one arc, a small spread that closes at the goal, small deviations that converge back */
@@ -87,7 +87,7 @@
     ctx.font = "600 13px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.globalAlpha = .7;
     ctx.fillText("start", a2[0] + 4, a2[1] - 14); ctx.fillText("goal", gz[0] + 6, gz[1] + 30); ctx.globalAlpha = 1;
     /* one point travels along every trajectory, leaving a short fading trail. In the initial data the points stall
-       mid-way (pauses) and rush elsewhere (uneven speed); in the agent-refined data they glide at an even pace */
+       mid-way (pauses) and rush elsewhere (uneven speed); in the final code data they glide at an even pace */
     for (i = 0; i < N; i++) {
       s = strands[i];
       var ph = RM ? (i + .5) / N : (time * .00009 * (.6 + s.sp * .5) + s.off) % 1;
@@ -99,7 +99,7 @@
         ctx.beginPath(); ctx.arc(p[0], p[1], j ? 3 * (1 - j / 10) : 3.3, 0, 6.28); ctx.fill();
       }
     }
-    /* labels as in Figure 1(c) of the paper: flaws on the code data, fixes on the agent-refined data */
+    /* labels as in Figure 1(c) of the paper: flaws on the code data, fixes on the final code data */
     var fs = W < 420 ? 11.5 : W < 600 ? 14 : 16, sc = W < 420 ? .7 : W < 600 ? 1 : 1.25;
     ctx.font = "600 " + fs + "px Inter, system-ui, sans-serif"; ctx.textAlign = "center";
     var tag = function (Lb, mm, colr, al) {
