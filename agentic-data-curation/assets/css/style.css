@@ -1949,3 +1949,6 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
   .c2g-stat b { font-size: clamp(2.4rem, 12vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) { .c2g-band, .c2g-band span, .c2g-pol { transition: none; } }
+
+/* contribute: links to the repository's guide and task-request form */
+.contrib-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
