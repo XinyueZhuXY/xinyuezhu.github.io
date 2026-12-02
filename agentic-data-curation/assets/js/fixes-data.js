@@ -2045,7 +2045,7 @@ window.FIXES = {
    {
     "title": "Open-hand push, release over the middle of the opening",
     "property": "robustness",
-    "what": "Two requested changes. The drawer is now pushed with the hand open, fingers spread across the drawer front, at 15° (the flattest push the arm reaches in every scene; before, 40° with a closed fist). The tape is released over the middle of the opening instead of a fixed 110 mm behind the front panel, which on the real robot left it too far in. 1,200 demos from this code only, 20k-step checkpoint. This is the final policy.",
+    "what": "Two changes. The drawer is now pushed with the hand open, fingers spread across the drawer front, at 15° (the flattest push the arm reaches in every scene; before, 40° with a closed fist). The tape is released over the middle of the opening instead of a fixed 110 mm behind the front panel, which on the real robot left it too far in. 1,200 demos from this code only, 20k-step checkpoint. This is the final policy.",
     "dev": [
      248,
      250
