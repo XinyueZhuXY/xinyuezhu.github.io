@@ -4,6 +4,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
 <title>Agentic Data Curation</title>
+<!-- Google tag (gtag.js): same property as the homepage; this page reports as /agentic-data-curation/ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JY841FKPNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JY841FKPNZ');
+  // Clicks on the paper, code and Hugging Face links, and the first play of each video
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', kind = null;
+    if (/paper\.pdf$/.test(h)) kind = 'paper';
+    else if (/github\.com/.test(h)) kind = 'code';
+    else if (/huggingface\.co\/datasets/.test(h)) kind = 'demonstrations';
+    else if (/huggingface\.co/.test(h)) kind = 'checkpoints';
+    if (kind) gtag('event', 'adc_link_click', { link_type: kind, link_url: h });
+  }, true);
+  document.addEventListener('play', function (e) {
+    var v = e.target;
+    if (v.tagName !== 'VIDEO' || v.dataset.gaPlayed) return;
+    v.dataset.gaPlayed = '1';
+    gtag('event', 'adc_video_play', { video: (v.currentSrc || '').split('/').pop() });
+  }, true);
+</script>
 <meta name="description" content="Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm. Across 11 tasks on 8 benchmarks, average robot policy success rises from 34.5% with the benchmarks’ published data and training recipes to 98.0% with Agentic Data Curation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
