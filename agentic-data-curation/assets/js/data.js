@@ -49,7 +49,7 @@ window.RESULTS = {
    {
     "id": "put_pot",
     "name": "Put Pot on Cooktop",
-    "bench": "YAMLab",
+    "bench": "SimScale",
     "policy": "Diffusion Policy",
     "input": "image",
     "expert": 100.0,
