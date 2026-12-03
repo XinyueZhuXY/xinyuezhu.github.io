@@ -1552,7 +1552,7 @@ table.mt-strip tr.delta td { border-top: 1px solid var(--line2); border-bottom: 
 .v2 .brand { font-size: 19px; }
 .hero-split .authors { color: var(--ink3); font-weight: 500; font-size: 15px; }
 
-/* "Code2Data performance gap": colour flows through the words, orange to green */
+/* "teacher–student performance gap": colour flows through the words, orange to green */
 .c2d { background: linear-gradient(90deg, var(--before), #c08a3a, var(--after), #c08a3a, var(--before)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--before); font-weight: 800; animation: c2d-flow 5s linear infinite; }
 @keyframes c2d-flow { from { background-position: 0% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .c2d { animation: none; } }
@@ -1591,7 +1591,7 @@ table.mt-strip tr.delta td { border-top: 1px solid var(--line2); border-bottom: 
 .btn:active, .task-card:active, .seg button:active, .copy:active { transform: scale(.96); transition-duration: .06s; }
 footer small { display: block; margin-top: 6px; font-size: 12px; color: var(--ink3); }
 
-/* ---- Code2Data gap: one row per task, code in blue, its policies in orange, the gap shaded (paper Figure 2 data) ---- */
+/* ---- Teacher–student gap: one row per task, code in blue, its policies in orange, the gap shaded (paper Figure 2 data) ---- */
 /* before the chart scrolls into view each policy sits on its privileged code; then it drops to its real success */
 .gap-side .gapx { margin: 0 0 16px; }
 .gap-title { white-space: normal; }
@@ -1888,7 +1888,7 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .pc-ho line { stroke: var(--ink3); stroke-width: 2.5; stroke-dasharray: 5 5; }
 .pc-ho circle { stroke: var(--surface); stroke-width: 4; }
 .pc-ho.off line { opacity: .4; }
-/* ==== Code2Data gap (c2g) ==== */
+/* ==== Teacher–student gap (c2g) ==== */
 /* one row per task: navy pill = privileged-code range, orange dots = its policies, pale band = the gap (paper Figure 2 data) */
 .c2g-grid { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 32px); align-items: stretch; }
 .c2g-fig { margin: 0; display: flex; }
