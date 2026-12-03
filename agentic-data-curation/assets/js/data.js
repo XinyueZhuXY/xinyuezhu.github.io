@@ -110,7 +110,7 @@ window.RESULTS = {
     "expert": 99.4,
     "bm": 16.0,
     "ini": 16.0,
-    "fin": 98.5,
+    "fin": 95.0,
     "ddag": true
    },
    {
@@ -122,7 +122,7 @@ window.RESULTS = {
     "expert": 98.2,
     "bm": 6.5,
     "ini": 6.5,
-    "fin": 96.5,
+    "fin": 97.5,
     "ddag": true
    }
   ],
@@ -131,7 +131,7 @@ window.RESULTS = {
    "expert": 99.1,
    "bm": 34.5,
    "ini": 31.4,
-   "fin": 98.2
+   "fin": 98.0
   }
  },
  "libero": {

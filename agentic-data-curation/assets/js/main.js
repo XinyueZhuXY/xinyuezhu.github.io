@@ -65,10 +65,10 @@
     function load(v) { if (v.dataset.src && !v.src) { v.src = v.dataset.src; } }
   }
 
-  /* ---------- headline meter: 0 -> 34.5 (published benchmark data) -> 98.2 (final code data) ---------- */
+  /* ---------- headline meter: 0 -> 34.5 (published benchmark data) -> 98.0 (final code data) ---------- */
   var meter = $("#meter");
   if (meter) {
-    var mNum = $(".m-num", meter), B = 34.5, A = 98.2;
+    var mNum = $(".m-num", meter), B = 34.5, A = 98.0;
     var lerp = function (a, b, k) { return a + (b - a) * k; };
     var CB = [210, 102, 47], CA = [31, 138, 91];
     var setM = function (p, done) {
@@ -151,7 +151,7 @@
       var set = RESULTS.single, rows = set.rows.slice();
       if (sortByGain) rows.sort(byGain);
       html = '<div class="board-head">Single tasks: success on 200 held-out scenes each</div>' + axis;
-      rows.forEach(function (r, i) { html += rowHTML(r, i, false, esc(r.policy) + (r.ddag ? ", digital twin of a real task" : "")); all.push(r); kinds.push(false); });
+      rows.forEach(function (r, i) { html += rowHTML(r, i, false, esc(r.policy) + (r.ddag ? ", digital twin of a real task, from initial code data" : "")); all.push(r); kinds.push(false); });
       html += rowHTML(set.mean, all.length, true, "11 tasks");
       all.push(set.mean); kinds.push(true);
     } else {
@@ -204,9 +204,9 @@
       var note = "";
       showTip('<div class="t">' + esc(r.name) + '</div>' +
         (r.ddag ? "" : '<div class="r"><span><i style="background:var(--before)"></i>Published benchmark data</span><b>' + pct(r.bm) + (isM ? "" : c(r.bm)) + '</b></div>') +
-        '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data</span><b>' + pct(r.ini) + (isM ? "" : c(r.ini)) + '</b></div>' +
+        (r.ddag ? '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data (no published data)</span><b>' + pct(r.ini) + c(r.ini) + '</b></div>' : '') +
         (note ? '<div class="r" style="opacity:.8"><span>' + esc(note) + '</span></div>' : '') +
-        '<div class="r"><span><i style="background:var(--after)"></i>Final code data</span><b>' + pct(r.fin) + (isM ? "" : c(r.fin)) + '</b></div>' +
+        '<div class="r"><span><i style="background:var(--after)"></i>Agentic Data Curation</span><b>' + pct(r.fin) + (isM ? "" : c(r.fin)) + '</b></div>' +
         '<div class="r"><span><i style="background:var(--expert);opacity:.6;border-radius:2px"></i>Privileged code</span><b>' + pct(r.expert) + '</b></div>', x, y);
     }
     board.addEventListener("mousemove", rowTip);
@@ -229,7 +229,7 @@
   });
 
   /* ---------- fixes explorer ---------- */
-  var ORDER = ["insert_plate", "coffee", "put_pot", "square", "three_piece_assembly", "libero6"];
+  var ORDER = ["insert_plate", "tape_drawer", "coffee", "put_pot", "three_piece_assembly", "libero6"];
   var single = {}; RESULTS.single.rows.forEach(function (r) { single[r.id] = r; });
   /* LIBERO-Long (multi-task SmolVLA) rows: same fields, 50 held-out evaluation scenes per task */
   if (RESULTS.libero) RESULTS.libero.rows.forEach(function (r) {
@@ -249,7 +249,8 @@
   function spark(steps, cur, W, H) {
     W = Math.max(260, Math.round(W)); H = Math.max(170, Math.round(H));
     var nar = W < 520, L = 34, Rr = 10, T = 30, B = 26, P = nar ? 18 : 30;
-    var n = steps.length, xs = function (i) { return L + P + (W - L - Rr - 2 * P) * (n === 1 ? 0.5 : i / (n - 1)); };
+    var ho = steps[steps.length - 1].test, hasHo = ho != null;   /* held-out result of the final policy, drawn as one extra point */
+    var n = steps.length, nx = n + (hasHo ? 1 : 0), xs = function (i) { return L + P + (W - L - Rr - 2 * P) * (nx === 1 ? 0.5 : i / (nx - 1)); };
     var ys = function (v) { return T + (H - T - B) * (1 - v / 100); };
     var s = '<svg class="path-chart" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Success after each change">';
     [0, 25, 50, 75, 100].forEach(function (g) {
@@ -275,6 +276,13 @@
           : '<text x="' + x + '" y="' + (y - (i === cur ? 18 : 14)) + '" class="pc-v' + (on ? "" : " off") + '">' + fmt(st.devpct) + '</text>') +
         '<text x="' + x + '" y="' + (H - 6) + '" class="pc-x' + (i === cur ? " cur" : "") + '">' + (i === 0 ? "start" : i) + '</text></g>';
     });
+    if (hasHo) {
+      var lx = pts[n - 1][0], ly = pts[n - 1][1], hx = xs(n), hy = ys(ho), hon = cur === n - 1;
+      s += '<g class="pc-ho' + (hon ? "" : " off") + '"><line x1="' + lx + '" y1="' + ly + '" x2="' + hx + '" y2="' + hy + '"/>' +
+        '<circle cx="' + hx + '" cy="' + hy + '" r="9" fill="' + (hon ? colorFor(ho) : "var(--line2)") + '"/>' +
+        '<text x="' + hx + '" y="' + (hy - 15) + '" class="pc-v' + (hon ? "" : " off") + '">' + fmt(ho) + '</text>' +
+        '<text x="' + hx + '" y="' + (H - 6) + '" class="pc-x">held-out</text></g>';
+    }
     return s + '</svg>';
   }
   function drawPath() {
@@ -306,19 +314,19 @@
       }).join("") + (more ? '<span class="ln gap" data-s="">… ' + more + ' more changed lines</span>' : "") + '</pre></div>';
   }
   function mediaFig(m, kind, r) {
-    var lab = kind === "before" ? "Before" : "After", pct = kind === "before" ? (m && m.src === "bm" ? r.bm : r.ini) : r.fin;
+    var lab = kind === "before" ? (m && m.src === "bm" ? "Published benchmark data" : "Before") : "After", pct = kind === "before" ? (m && m.src === "bm" ? r.bm : r.ini) : r.fin;
     var vid = m ? '<video muted loop playsinline preload="none" poster="' + m.poster + '" data-src="' + m.file + '" aria-label="' + esc(m.what) + '"></video>' +
-        (m.speed && m.speed !== "1x" ? '<span class="spd">' + esc(m.speed) + '</span>' : "")
+        (m.speed && m.speed !== "1x" ? '<span class="spd">' + esc(m.speed) + '</span>' : "") + (m.badge ? '<span class="rw">' + esc(m.badge) + '</span>' : "")
       : '<div class="bac-none">No recording yet</div>';
     return '<figure class="bac ' + kind + '" style="--ar:' + ((m && m.ar) || '1 / 1') + '"><div class="bac-v">' + vid + '</div>' +
       '<figcaption class="bac-i"><span class="k ' + kind + '">' + lab + '</span>' +
-      '<b class="bac-p">' + fmt(pct) + '%</b><span class="bac-c">' + Math.round(pct * (r.n || 200) / 100) + '/' + (r.n || 200) + '</span></figcaption></figure>';
+      '<b class="bac-p">' + fmt(pct) + '%</b><span class="bac-c">' + Math.round(pct * (r.n || 200) / 100) + '/' + (r.n || 200) + '</span>' + (m && m.statnote ? '<span class="bac-c bac-note">' + esc(m.statnote) + '</span>' : '') + '</figcaption></figure>';
   }
   /* "<what changed> take <policy> from X% to Y%." with X/Y from data.js (paper Table 2) */
   function sumHTML(id) {
     var d = FIXES[id], r = single[id];
     if (!d.lead) return esc(d.summary);
-    return esc(d.lead) + ' take ' + esc(r.policy) + ' from <b class="sum-b">' + fmt(r.ini) + '%</b> to <b class="sum-a">' + fmt(r.fin) + '%</b>.';
+    return esc(d.lead) + ' take ' + esc(r.policy) + ' from <b class="sum-b">' + fmt(r.ini) + '%</b> to <b class="sum-a">' + fmt(r.fin) + '%</b> on held-out scenes.';
   }
   function leftHTML(i) {
     var steps = FIXES[curTask].steps, st = steps[i];
@@ -365,7 +373,8 @@
     var d = FIXES[curTask], r = single[curTask], steps = d.steps, md = d.media || {}, last = steps.length - 1;
     var html = '<div class="ex-grid"><div class="ex-l">' +
         '<div class="ba-row">' + mediaFig(md.before, "before", r) + mediaFig(md.after, "after", r) + '</div>' +
-        '<div class="path-wrap"><div class="path-title"><span>Success after each change <em>(development scenes)</em></span>' +
+        '<div class="path-wrap"><div class="path-title"><span>Success after each change <em>(development scenes)</em>' +
+        (steps[0].test != null && steps[last].test != null ? '<span class="pt-ho">held-out <b style="color:' + colorFor(steps[0].test) + '">' + fmt(steps[0].test) + '%</b> \u2192 <b style="color:' + colorFor(steps[last].test) + '">' + fmt(steps[last].test) + '%</b></span>' : '') + '</span>' +
         '<span class="pt-res"><b style="color:' + colorFor(steps[curStep].devpct) + '">' + fmt(steps[curStep].devpct) + '%</b>' +
         (curStep > 0 ? '<span class="gchip' + (gain(steps, curStep) < 0 ? " neg" : "") + '">' + gainTxt(gain(steps, curStep)) + '</span>' : "") +
         '<span class="pt-n">' + steps[curStep].dev[0] + '/' + steps[curStep].dev[1] + '</span></span></div>' +

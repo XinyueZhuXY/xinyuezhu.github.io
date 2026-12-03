@@ -1663,22 +1663,26 @@ window.FIXES = {
   }
  },
  "insert_plate": {
-  "summary": "Fewer settle holds, a side view of the insertion from the left wrist camera and ten times the demonstrations take ACT from 16% to 98.5%.",
-  "lead": "Fewer settle holds, a side view of the insertion from the left wrist camera and ten times the demonstrations",
+  "summary": "Fewer settle holds, a side view of the insertion from the left wrist camera and five times the demonstrations take ACT from 16% to 95%.",
+  "lead": "Fewer settle holds, a side view of the insertion from the left wrist camera and five times the demonstrations",
   "devn": 100,
   "media": {
    "before": {
-    "file": "assets/media/fixes/insert_plate_before_wrist.mp4",
-    "poster": "assets/media/fixes/insert_plate_before_wrist.jpg",
+    "file": "assets/media/fixes/insert_plate_before_real.mp4?v=1201",
+    "poster": "assets/media/fixes/insert_plate_before_real.jpg?v=1201",
+    "statnote": "(sim eval)",
+    "badge": "Real world",
     "ar": "16 / 9",
-    "what": "With the initial code data, the policy releases the plate beside the rack and it falls flat. Inset: the left wrist camera view.",
-    "speed": "2.5x"
+    "what": "On the real robot, the policy trained on the initial code data picks up the plate but stalls above the rack and never inserts it. Inset: the left wrist camera.",
+    "speed": "5x"
    },
    "after": {
-    "file": "assets/media/fixes/insert_plate_after_wrist.mp4",
-    "poster": "assets/media/fixes/insert_plate_after_wrist.jpg",
+    "file": "assets/media/fixes/insert_plate_after_real.mp4?v=1201",
+    "poster": "assets/media/fixes/insert_plate_after_real.jpg?v=1201",
+    "statnote": "(sim eval)",
+    "badge": "Real world",
     "ar": "16 / 9",
-    "what": "With the final code data, the policy inserts the plate in the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
+    "what": "On the real robot, zero-shot, a policy trained on the final code data inserts the plate straight into the rack. Inset: the left wrist camera, parked beside the rack, watches the insertion.",
     "speed": "2.5x"
    }
   },
@@ -1757,7 +1761,7 @@ window.FIXES = {
    {
     "title": "1,000 demonstrations",
     "property": "recipe",
-    "what": "Five times the demonstrations from the same code, trained for 70k steps. First held-out submission.",
+    "what": "Five times the demonstrations from the same code, trained for 70k steps.",
     "dev": [
      183,
      200
@@ -1787,7 +1791,7 @@ window.FIXES = {
    {
     "title": "Side view from the left wrist camera",
     "property": "observability",
-    "what": "The right wrist camera cannot see the insertion while the right arm inserts the plate. A new step parks the left wrist camera beside the rack to watch it. Same 1,000 demos count, 50k-step checkpoint.",
+    "what": "The right wrist camera cannot see the insertion while the right arm inserts the plate. A new step parks the left wrist camera beside the rack to watch it. Same 1,000 demos count, 50k-step checkpoint. This is the final policy.",
     "dev": [
      382,
      400
@@ -1821,35 +1825,263 @@ window.FIXES = {
      ],
      "caption": "A side_view node added before the insertion"
     }
+   }
+  ]
+ },
+ "tape_drawer": {
+  "summary": "Removing the code’s pauses, one push to close the drawer, an open-hand push with a centred release and 1,200 demonstrations take ACT from 6.5% to 97.5%.",
+  "lead": "Removing the code’s pauses, one push to close the drawer, an open-hand push with a centred release and 1,200 demonstrations",
+  "devn": 100,
+  "media": {
+   "before": {
+    "file": "assets/media/fixes/tape_drawer_before_real.mp4?v=1201",
+    "poster": "assets/media/fixes/tape_drawer_before_real.jpg?v=1201",
+    "statnote": "(sim eval)",
+    "badge": "Real world",
+    "ar": "16 / 9",
+    "what": "On the real robot, the policy trained on the initial code data pinches the edge of the tape, lifts it just off the table and then stops moving, never carrying it to the drawer. Inset: the right wrist camera.",
+    "speed": "4x"
+   },
+   "after": {
+    "file": "assets/media/fixes/tape_drawer_after_real.mp4?v=1201",
+    "poster": "assets/media/fixes/tape_drawer_after_real.jpg?v=1201",
+    "statnote": "(sim eval)",
+    "badge": "Real world",
+    "ar": "16 / 9",
+    "what": "On the real robot, zero-shot, the policy trained on the final code data puts the tape in the drawer and pushes it shut. Inset: the right wrist camera.",
+    "speed": "2.5x"
+   }
+  },
+  "steps": [
+   {
+    "title": "Starting point",
+    "property": "start",
+    "what": "With the initial code’s 200 demos (100k training steps, 20 actions per chunk), the policy succeeded on 3 of 100 development scenes. Most of its failures ended frozen in place.",
+    "dev": [
+     3,
+     100
+    ],
+    "devpct": 3.0,
+    "test": 6.5
    },
    {
-    "title": "2,000 demonstrations",
-    "property": "recipe",
-    "what": "Twice the demonstrations from the same code, 63k-step checkpoint. This submission is the final policy.",
+    "title": "No settle pauses",
+    "property": "observability",
+    "what": "After almost every move the code waited for the arm to settle and re-aimed, about 31 pauses per demo and half of all steps repeating the previous command, hidden timers the policy cannot see. The waits are removed, moves ease in and out, and a survey motion of both arms is dropped. 200 new demos, 20k-step checkpoint.",
     "dev": [
-     393,
-     400
+     25,
+     50
     ],
-    "devpct": 98.25,
-    "test": 98.5,
+    "devpct": 50.0,
+    "test": null,
     "diff": {
-     "file": "jobs 0057_collect, 0067_collect",
-     "lang": "json",
+     "file": "teachers base → v1: workflow/scripts/tapelib.py (move_line)",
+     "lang": "python",
      "lines": [
       [
-       " ",
-       "\"graph\": \"v4_side\","
+       "-",
+       "if settle:"
       ],
       [
        "-",
-       "\"n\": 1000"
+       "    wait_still(ctx, (arm_id,))"
+      ],
+      [
+       "-",
+       "    correct(ctx, {arm_id: path[-1]})"
       ],
       [
        "+",
-       "\"n\": 1000   (collected twice)"
+       "if precise:"
+      ],
+      [
+       "+",
+       "    ctx.tool(\"robot.wait_steps\", steps=4)"
+      ],
+      [
+       "+",
+       "    correct(ctx, {arm_id: path[-1]}, tol=0.004, rounds=1, steps=6)"
       ]
      ],
-     "caption": "2,000 demos from the final code"
+     "caption": "The settle wait and re-aim after every move kept only where precision matters"
+    }
+   },
+   {
+    "title": "One continuous descent over the drawer",
+    "property": "observability",
+    "what": "Over the drawer the code re-levelled the tape with tiny moves for about 40 steps before going down, and the policy froze holding the tape there. The hand now goes straight down to the release. This version also opens the jaws wider, retries after an empty close and carries the tape higher so it no longer hits the box. 200 demos, 20k-step checkpoint.",
+    "dev": [
+     36,
+     50
+    ],
+    "devpct": 72.0,
+    "test": null,
+    "diff": {
+     "file": "teachers v5 → v6: workflow/scripts/place.py",
+     "lang": "python",
+     "lines": [
+      [
+       "-",
+       "for k in range(1):"
+      ],
+      [
+       "-",
+       "    Ta2 = tl.level_pose(T_here, c2, n2, np.r_[tgt[:2], z_now], ex, yaw)"
+      ],
+      [
+       "-",
+       "    tl.move_line(ctx, kin1, ARM, Ta2, step_m=0.004, step_deg=1.0, precise=True)"
+      ],
+      [
+       "+",
+       "Tt2 = tl.level_pose(T_here, c2, n2, tgt, ex, yaw)"
+      ],
+      [
+       "+",
+       "if tl.solve(kin1, Tt2, tl.joints(ctx, ARM)) is not None:"
+      ]
+     ],
+     "caption": "The re-level and settle over the drawer replaced by one move down to the release pose"
+    }
+   },
+   {
+    "title": "One push closes the drawer",
+    "property": "consistency",
+    "what": "The code misread how far the drawer was open, so its first push moved it only about 26 mm and every demo pushed again 2 to 6 times, and the policy looped between pushing and backing off. The push now uses the drawer’s remaining travel and aims 30 mm past the stop, so 9 in 10 demos close it in one push. 200 demos, 20k-step checkpoint.",
+    "dev": [
+     133,
+     150
+    ],
+    "devpct": 88.7,
+    "test": null,
+    "diff": {
+     "file": "teachers v6 → v8: workflow/scripts/tapelib.py, close_drawer.py",
+     "lang": "python",
+     "lines": [
+      [
+       "-",
+       "opening = float(max(0.0, -float(sl[\"position\"])))"
+      ],
+      [
+       "+",
+       "g = drawer_gap(ctx)   # remaining travel to the closed stop"
+      ],
+      [
+       "+",
+       "opening = float(max(0.0, g)) if g is not None else float(max(0.0, -float(sl[\"position\"])))"
+      ],
+      [
+       "-",
+       "over_m: float = 0.018"
+      ],
+      [
+       "+",
+       "over_m: float = 0.030"
+      ]
+     ],
+     "caption": "The push length from the drawer’s remaining travel, aimed 30 mm past the stop"
+    }
+   },
+   {
+    "title": "No pause before the grasp",
+    "property": "observability",
+    "what": "The code stopped and re-aimed before closing on the tape, a pause where the policy hovered at the grasp pose. The gripper now closes on arrival. 600 demos from this and the two previous versions, 20k-step checkpoint.",
+    "dev": [
+     142,
+     150
+    ],
+    "devpct": 94.7,
+    "test": 96.0,
+    "diff": {
+     "file": "teachers v8 → v9: workflow/scripts/right_pick.py",
+     "lang": "python",
+     "lines": [
+      [
+       "-",
+       "tl.move_line(ctx, kin1, ARM, TG, step_m=0.005, precise=True)"
+      ],
+      [
+       "+",
+       "tl.move_line(ctx, kin1, ARM, TG, step_m=0.005)   # close on arrival"
+      ]
+     ],
+     "caption": "No settle or re-aim before the grasp close"
+    }
+   },
+   {
+    "title": "No pause after the release, wider grasp",
+    "property": "observability",
+    "what": "After opening the jaws over the drawer the code waited for them to settle, and the policy froze there with the jaws open. The arm now retreats as soon as the jaws are open, and the grasp opening widens from 60 to 75 mm. 1,200 demos from this and the two previous versions, 40k-step checkpoint.",
+    "dev": [
+     246,
+     250
+    ],
+    "devpct": 98.4,
+    "test": 96.5,
+    "diff": {
+     "file": "teachers v9 → v11: workflow/scripts/place.py, right_pick.py",
+     "lang": "python",
+     "lines": [
+      [
+       "-",
+       "ctx.tool(\"robot.set_grip\", arm_id=ARM, width_m=float(min(0.08, w + 0.04)), settle_steps=10)"
+      ],
+      [
+       "+",
+       "ctx.tool(\"robot.set_grip\", arm_id=ARM, width_m=float(min(0.08, w + 0.04)), settle_steps=0)"
+      ],
+      [
+       "-",
+       "width = 0.060"
+      ],
+      [
+       "+",
+       "width = 0.075"
+      ]
+     ],
+     "caption": "No settle after the release, and a wider grasp opening"
+    }
+   },
+   {
+    "title": "Open-hand push, release over the middle of the opening",
+    "property": "robustness",
+    "what": "Two changes. The drawer is now pushed with the hand open, fingers spread across the drawer front, at 15° (the flattest push the arm reaches in every scene; before, 40° with a closed fist). The tape is released over the middle of the opening instead of a fixed 110 mm behind the front panel, which on the real robot left it too far in. 1,200 demos from this code only, 20k-step checkpoint. This is the final policy.",
+    "dev": [
+     248,
+     250
+    ],
+    "devpct": 99.2,
+    "test": 97.5,
+    "diff": {
+     "file": "teachers v11 → v19: workflow/scripts/close_drawer.py, tapelib.py",
+     "lang": "python",
+     "lines": [
+      [
+       "-",
+       "for pitch in (40.0, 30.0, 50.0, 60.0, 20.0):"
+      ],
+      [
+       "+",
+       "for pitch in (15.0,):"
+      ],
+      [
+       "-",
+       "ctx.tool(\"robot.set_grip\", arm_id=ARM, width_m=0.0, settle_steps=0)"
+      ],
+      [
+       "+",
+       "ctx.tool(\"robot.set_grip\", arm_id=ARM, width_m=0.08, settle_steps=0)"
+      ],
+      [
+       "-",
+       "u_t = drawer[\"u_df\"] + max(u_off, 0.012 + r_out + 0.025)"
+      ],
+      [
+       "+",
+       "u_t = drawer[\"u_df\"] + float(np.clip(0.5 * float(drawer.get(\"opening\", 0.18)) + (u_off - 0.11), lo, hi))"
+      ]
+     ],
+     "caption": "A flatter push with the hand open, and the release target at the middle of the opening"
     }
    }
   ]
