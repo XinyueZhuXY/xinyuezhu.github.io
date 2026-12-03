@@ -151,7 +151,7 @@
       var set = RESULTS.single, rows = set.rows.slice();
       if (sortByGain) rows.sort(byGain);
       html = '<div class="board-head">Single tasks: success on 200 held-out scenes each</div>' + axis;
-      rows.forEach(function (r, i) { html += rowHTML(r, i, false, esc(r.policy) + (r.ddag ? ", digital twin of a real task" : "")); all.push(r); kinds.push(false); });
+      rows.forEach(function (r, i) { html += rowHTML(r, i, false, esc(r.policy) + (r.ddag ? ", digital twin of a real task, from initial code data" : "")); all.push(r); kinds.push(false); });
       html += rowHTML(set.mean, all.length, true, "11 tasks");
       all.push(set.mean); kinds.push(true);
     } else {
@@ -204,9 +204,9 @@
       var note = "";
       showTip('<div class="t">' + esc(r.name) + '</div>' +
         (r.ddag ? "" : '<div class="r"><span><i style="background:var(--before)"></i>Published benchmark data</span><b>' + pct(r.bm) + (isM ? "" : c(r.bm)) + '</b></div>') +
-        '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data</span><b>' + pct(r.ini) + (isM ? "" : c(r.ini)) + '</b></div>' +
+        (r.ddag ? '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data (no published data)</span><b>' + pct(r.ini) + c(r.ini) + '</b></div>' : '') +
         (note ? '<div class="r" style="opacity:.8"><span>' + esc(note) + '</span></div>' : '') +
-        '<div class="r"><span><i style="background:var(--after)"></i>Final code data</span><b>' + pct(r.fin) + (isM ? "" : c(r.fin)) + '</b></div>' +
+        '<div class="r"><span><i style="background:var(--after)"></i>Agentic Data Curation</span><b>' + pct(r.fin) + (isM ? "" : c(r.fin)) + '</b></div>' +
         '<div class="r"><span><i style="background:var(--expert);opacity:.6;border-radius:2px"></i>Privileged code</span><b>' + pct(r.expert) + '</b></div>', x, y);
     }
     board.addEventListener("mousemove", rowTip);
@@ -314,7 +314,7 @@
       }).join("") + (more ? '<span class="ln gap" data-s="">… ' + more + ' more changed lines</span>' : "") + '</pre></div>';
   }
   function mediaFig(m, kind, r) {
-    var lab = kind === "before" ? (m && m.src === "bm" ? "Benchmark data" : "Before") : "After", pct = kind === "before" ? (m && m.src === "bm" ? r.bm : r.ini) : r.fin;
+    var lab = kind === "before" ? (m && m.src === "bm" ? "Published benchmark data" : "Before") : "After", pct = kind === "before" ? (m && m.src === "bm" ? r.bm : r.ini) : r.fin;
     var vid = m ? '<video muted loop playsinline preload="none" poster="' + m.poster + '" data-src="' + m.file + '" aria-label="' + esc(m.what) + '"></video>' +
         (m.speed && m.speed !== "1x" ? '<span class="spd">' + esc(m.speed) + '</span>' : "") + (m.badge ? '<span class="rw">' + esc(m.badge) + '</span>' : "")
       : '<div class="bac-none">No recording yet</div>';
