@@ -129,8 +129,8 @@ window.RESULTS = {
   "mean": {
    "name": "Single-task mean",
    "expert": 99.1,
-   "bm": 34.5,
-   "ini": 31.4,
+   "bm": 39.7,
+   "ini": 31.3,
    "fin": 98.0
   }
  },

@@ -468,9 +468,9 @@ footer { padding: 70px 0 60px; color: var(--ink3); font-size: 13.5px; text-align
 }
 .m-track { position: relative; height: 26px; border-radius: 999px; background: var(--bg2); box-shadow: inset 0 1px 2px rgba(0,0,0,.06); }
 .m-grid { position: absolute; top: 5px; bottom: 5px; width: 2px; margin-left: -1px; background: rgba(0,0,0,.07); border-radius: 2px; }
-.m-a { position: absolute; left: 0; top: 0; bottom: 0; width: calc(min(var(--p), 34.5) * 1%); background: var(--before); border-radius: 999px 0 0 999px; }
+.m-a { position: absolute; left: 0; top: 0; bottom: 0; width: calc(min(var(--p), 39.7) * 1%); background: var(--before); border-radius: 999px 0 0 999px; }
 .m-b {
-  position: absolute; left: 34.5%; top: 0; bottom: 0; width: 63.5%; border-radius: 0 999px 999px 0;
+  position: absolute; left: 39.7%; top: 0; bottom: 0; width: 58.3%; border-radius: 0 999px 999px 0;
   background: linear-gradient(90deg, var(--before), #c08a3a 22%, var(--after) 70%, #22a06b);
   clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0);
   overflow: hidden;
@@ -480,7 +480,7 @@ footer { padding: 70px 0 60px; color: var(--ink3); font-size: 13.5px; text-align
   background-size: 220% 100%; animation: m-shine 3.6s ease-in-out 3.2s infinite;
 }
 @keyframes m-shine { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
-.m-notch { position: absolute; left: 34.5%; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--surface); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+.m-notch { position: absolute; left: 39.7%; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--surface); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
 .m-head {
   position: absolute; left: calc(var(--p) * 1%); top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
   background: var(--surface); border: 6px solid var(--mc, var(--after)); box-shadow: 0 0 0 calc(var(--done, 1) * 10px) rgba(31,138,91,.14), 0 4px 14px rgba(0,0,0,.18);
@@ -490,7 +490,7 @@ footer { padding: 70px 0 60px; color: var(--ink3); font-size: 13.5px; text-align
 .m-lab { position: absolute; top: 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .m-lab b { display: block; font-size: 1.25rem; letter-spacing: -.02em; }
 .m-lab span { font-size: 13.5px; font-weight: 600; color: var(--ink2); }
-.m-lab-b { left: 34.5%; transform: translateX(-50%); text-align: center; color: var(--before); }
+.m-lab-b { left: 39.7%; transform: translateX(-50%); text-align: center; color: var(--before); }
 .m-lab-a { right: 1.6%; text-align: right; color: var(--after); opacity: var(--done, 1); transition: opacity .5s; }
 .m-foot { text-align: center; font-size: 14px; font-weight: 500; color: var(--ink2); margin: 10px 0 0; }
 
@@ -1959,7 +1959,3 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 /* full video section, before the FAQ */
 .vid-frame { border-radius: 18px; overflow: hidden; background: #07070d; box-shadow: 0 18px 50px rgba(0,0,0,.18); aspect-ratio: 16 / 9; max-width: 100%; }
 .vid-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
-
-/* 12-07: results shown on their own, rising from 0 (no benchmark baseline) */
-.meter.solo .m-b { left: 0; width: 98%; border-radius: 999px; background: linear-gradient(90deg, rgba(31,138,91,.35), var(--after) 60%, #22a06b); clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0); }
-.track .bar { background: linear-gradient(90deg, rgba(31,138,91,.25), var(--after)); }

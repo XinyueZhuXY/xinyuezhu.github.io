@@ -65,14 +65,14 @@
     function load(v) { if (v.dataset.src && !v.src) { v.src = v.dataset.src; } }
   }
 
-  /* ---------- headline meter: 0 -> 98.0 (average success with Agentic Data Curation) ---------- */
+  /* ---------- headline meter: 0 -> 39.7 (published benchmark data) -> 98.0 (final code data) ---------- */
   var meter = $("#meter");
   if (meter) {
-    var mNum = $(".m-num", meter), A = 98.0;
+    var mNum = $(".m-num", meter), B = 39.7, A = 98.0;
     var lerp = function (a, b, k) { return a + (b - a) * k; };
-    var CB = [120, 178, 146], CA = [31, 138, 91];
+    var CB = [210, 102, 47], CA = [31, 138, 91];
     var setM = function (p, done) {
-      var k = Math.max(0, Math.min(1, p / A));
+      var k = Math.max(0, Math.min(1, (p - B) / (A - B)));
       meter.style.setProperty("--p", p.toFixed(2));
       meter.style.setProperty("--k", k.toFixed(4));
       meter.style.setProperty("--done", done ? 1 : 0);
@@ -83,12 +83,16 @@
     else {
       setM(0, false);
       watch(meter, function () {
-        var t0 = null, D = 1300;
+        var t0 = null, D1 = 450, P = 180, D2 = 750;
+        var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
         var easeIO = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
         function step(ts) {
           if (!t0) t0 = ts;
-          var t = ts - t0, p = A * easeIO(Math.min(1, t / D));
-          var fin = t >= D;
+          var t = ts - t0, p;
+          if (t < D1) p = B * ease(t / D1);
+          else if (t < D1 + P) p = B;
+          else p = lerp(B, A, easeIO(Math.min(1, (t - D1 - P) / D2)));
+          var fin = t >= D1 + P + D2;
           setM(fin ? A : p, fin);
           if (!fin) requestAnimationFrame(step);
         }
@@ -115,7 +119,9 @@
   function nScenes(kind) { return kind === "task50" ? 50 : kind === "multi" ? 500 : kind === "multi250" ? 250 : (kind ? 2200 : 200); }
   function cnt(pct, kind) { if (pct == null) return ""; var n = nScenes(kind); return Math.round(pct * n / 100) + "/" + n; }
   function rowHTML(r, i, isMean, meta, kind) {
-    var style = "--from:0%;--to:" + r.fin + "%;--d:" + (isMean ? 0.15 + i * 0.06 : i * 0.06) + "s";
+    var noBase = r.bm == null; // pending baselines: show only the final point
+    var neg = !noBase && r.fin < r.bm;
+    var style = "--from:" + (noBase ? r.fin : r.bm) + "%;--to:" + r.fin + "%;--d:" + (isMean ? 0.15 + i * 0.06 : i * 0.06) + "s";
     kind = kind || isMean;
     return '<div class="db-row' + (isMean ? " mean" : "") + (kind === "multi" || kind === "multi250" ? " multi" : "") + '" data-i="' + i + '" tabindex="0">' +
       (isMean || r.nothumb ? '<div class="thumb-none">' + (r.nothumb ? "twin" : "") + '</div>' : '<img class="thumb" loading="lazy" src="' + THUMB(r.thumb || r.id) + '" alt="">') +
@@ -124,10 +130,11 @@
         [0, 25, 50, 75, 100].map(function (g) { return '<div class="grid" style="left:' + g + '%"></div>'; }).join("") +
         '<div class="base"></div>' +
         '<div class="ex" style="left:' + r.expert + '%"></div>' +
-        '<div class="bar"></div>' +
+        (noBase ? "" : '<div class="bar' + (neg ? " neg" : "") + '"></div><div class="p ini' + (r.ddag ? " dd" : "") + '"></div>') +
         '<div class="p fin"></div>' +
       '</div>' +
-      '<div class="db-vals"><div class="fin">' + fmt(r.fin) + '<small>%</small></div><div class="cnt">' + (isMean ? "" : cnt(r.fin, kind)) + '</div></div>' +
+      '<div class="db-vals"><div class="fin">' + fmt(r.fin) + '<small>%</small></div><div class="cnt">' + (isMean ? "" : cnt(r.fin, kind)) + '</div>' +
+        '<div class="from">from <b>' + fmt(r.bm) + '</b></div></div>' +
     '</div>';
   }
   /* multi-task settings (paper Table 2 rows, per task as in Table 3); each has its own tab, as does the single-task group */
@@ -181,7 +188,7 @@
         if (k) { e.preventDefault(); selectTab(tabs[(i + k + tabs.length) % tabs.length], true); }
       });
     });
-    if (sortBtn) sortBtn.addEventListener("click", function () {
+    sortBtn.addEventListener("click", function () {
       sortByGain = !sortByGain; sortBtn.setAttribute("aria-pressed", sortByGain); sortBtn.textContent = sortByGain ? "Sort: largest Δ" : "Sort: paper order"; renderBoard();
     });
     function rowTip(e) {
@@ -196,6 +203,8 @@
       var c = function (v) { return v == null ? "" : ' <span class="tc">' + cnt(v, kind) + '</span>'; };
       var note = "";
       showTip('<div class="t">' + esc(r.name) + '</div>' +
+        (r.ddag ? "" : '<div class="r"><span><i style="background:var(--before)"></i>Published benchmark data</span><b>' + pct(r.bm) + (isM ? "" : c(r.bm)) + '</b></div>') +
+        (r.ddag ? '<div class="r"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--before)"></i>Initial code data (no published data)</span><b>' + pct(r.ini) + c(r.ini) + '</b></div>' : '') +
         (note ? '<div class="r" style="opacity:.8"><span>' + esc(note) + '</span></div>' : '') +
         '<div class="r"><span><i style="background:var(--after)"></i>Agentic Data Curation</span><b>' + pct(r.fin) + (isM ? "" : c(r.fin)) + '</b></div>' +
         '<div class="r"><span><i style="background:var(--expert);opacity:.6;border-radius:2px"></i>Privileged code</span><b>' + pct(r.expert) + '</b></div>', x, y);

@@ -29,7 +29,7 @@
     gtag('event', 'adc_video_play', { video: (v.currentSrc || '').split('/').pop() });
   }, true);
 </script>
-<meta name="description" content="Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm. Across 11 tasks on 8 benchmarks, coding agents train robot policies to 98.0% average success with Agentic Data Curation, close to the 99.1% of the privileged code that generated their data.">
+<meta name="description" content="Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm. Across 11 tasks on 8 benchmarks, average robot policy success reaches 98.0% with Agentic Data Curation, compared with 39.7% with the benchmarks’ published data and training recipes on the nine tasks that provide them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -37,7 +37,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/adc-tab-p1.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/adc-tab-p1-32.png">
 <link rel="apple-touch-icon" href="assets/logo/adc-tab-p1-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=1207b">
+<link rel="stylesheet" href="assets/css/style.css?v=1208a">
 <div class="v2">
 
 <nav class="nav" aria-label="Sections">
@@ -91,16 +91,19 @@
 
 <!-- ===================== 2. HEADLINE METER (unchanged) ===================== -->
 <section class="tldr wrap" id="tldr" aria-label="Headline result">
-  <p class="tldr-text reveal">Across 11 tasks on 8 benchmarks, coding agents train robot policies to <span class="hl-after">98.0%</span> average success with Agentic Data Curation, close to the <b>99.1%</b> of the privileged code that generated their data.</p>
-  <div class="meter solo" id="meter" role="img" aria-label="Average robot policy success across 11 tasks reaches 98.0% with Agentic Data Curation, close to 99.1% for the privileged code">
+  <p class="tldr-text reveal">Across 11 tasks on 8 benchmarks, average robot policy success reaches <span class="hl-after">98.0%</span> with Agentic Data Curation, compared with <span class="hl-before">39.7%</span> with the benchmarks’ published data and training recipes on the nine tasks that provide them.</p>
+  <div class="meter" id="meter" role="img" aria-label="Average robot policy success reaches 98.0% across 11 tasks with Agentic Data Curation, compared with 39.7% with the benchmarks’ published data and training recipes on the nine tasks that provide them">
     <div class="m-rider" aria-hidden="true"><span class="m-num">98.0</span><span class="m-pct">%</span></div>
     <div class="m-track" aria-hidden="true">
       <i class="m-grid" style="left:25%"></i><i class="m-grid" style="left:50%"></i><i class="m-grid" style="left:75%"></i>
+      <div class="m-a"></div>
       <div class="m-b"></div>
+      <div class="m-notch"></div>
       <div class="m-head"></div>
     </div>
     <div class="m-labels" aria-hidden="true">
-      <div class="m-lab m-lab-a"><b>98.0%</b><span>Policies, with privileged code at 99.1%</span></div>
+      <div class="m-lab m-lab-b"><b>39.7%</b><span>Published benchmark data &amp; recipe</span></div>
+      <div class="m-lab m-lab-a"><b>98.0%</b><span>Agentic Data Curation</span></div>
     </div>
   </div>
   <p class="m-foot">11 single tasks, 200 held-out scenes each</p>
@@ -110,7 +113,7 @@
 <section class="block wrap v2-sec" id="results">
   <div class="sec-head reveal">
     <h2>Near-perfect on all eleven single tasks.</h2>
-    <p class="lede">Held-out success of each policy trained with <span class="hl-after">Agentic Data Curation</span>, next to the privileged code. On the real robot, trained only in simulation, <span class="hl-after">20 of 20</span> trials on Insert Plate and <span class="hl-after">19 of 20</span> on Tape in Drawer.</p>
+    <p class="lede">The same policy, trained on <span class="hl-before">published benchmark data</span> and on <span class="hl-after">final code data</span>. On the real robot, trained only in simulation, <span class="hl-after">20 of 20</span> trials on Insert Plate and <span class="hl-after">19 of 20</span> on Tape in Drawer.</p>
   </div>
   <div class="res-controls">
     <div class="seg" id="res-tabs" role="tablist" aria-label="Result set">
@@ -118,8 +121,10 @@
       <button role="tab" id="tab-robotwin" aria-selected="false" aria-controls="board" data-set="robotwin" tabindex="-1">Multi-task: π0.5 on RoboTwin 2.0</button>
       <button role="tab" id="tab-libero" aria-selected="false" aria-controls="board" data-set="libero" tabindex="-1">Multi-task: SmolVLA on LIBERO-Long</button>
     </div>
+    <button class="seg" id="sort-toggle" aria-pressed="false" style="border:0;font:inherit;font-size:14px;font-weight:600;padding:10px 16px;cursor:pointer;color:var(--ink2)">Sort: paper order</button>
   </div>
   <div class="legend" style="margin-bottom:12px">
+    <span><span class="lg-dot" style="--c:var(--before)"></span>Published benchmark data</span>
     <span><span class="lg-dot" style="--c:var(--after)"></span>Agentic Data Curation</span>
     <span><span class="lg-tick"></span>Privileged code</span>
   </div>
@@ -230,8 +235,8 @@
     <h2>See it in <span class="hl-agent">motion.</span></h2>
   </div>
   <div class="vid-frame">
-    <video controls playsinline preload="metadata" poster="assets/media/video/agentic_data_curation_poster.jpg?v=1206c">
-      <source src="assets/media/video/agentic_data_curation.mp4?v=1206c" type="video/mp4">
+    <video controls playsinline preload="metadata" poster="assets/media/video/agentic_data_curation_poster.jpg?v=1208a">
+      <source src="assets/media/video/agentic_data_curation.mp4?v=1208a" type="video/mp4">
     </video>
   </div>
 </section>
@@ -301,9 +306,9 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
 
-<script src="assets/js/data.js?v=1206c"></script>
+<script src="assets/js/data.js?v=1208a"></script>
 <script src="assets/js/fixes-data.js?v=1202g"></script>
-<script src="assets/js/main.js?v=1207a"></script>
+<script src="assets/js/main.js?v=1208a"></script>
 <script src="assets/js/v2.js?v=1201d"></script>
 <script src="assets/js/site.js?v=1201g"></script>
 </div>
