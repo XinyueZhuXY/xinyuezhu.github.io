@@ -295,7 +295,7 @@ window.WALL = [
   {"id": "rt_blocks", "bench": "RoboTwin 2.0", "name": "Blocks Ranking by Size", "fin": 92.0}
  ],
  [
-  {"id": "plate", "bench": "RoboSimStudio", "name": "Insert Plate", "fin": 95.0},
+  {"id": "plate_real", "bench": "RoboSimStudio", "name": "Insert Plate", "fin": 95.0},
   {"id": "lb3", "bench": "LIBERO-Long", "name": "Bowl in Drawer", "fin": 96.0},
   {"id": "sink", "bench": "RoboCasa", "name": "Pick Counter to Sink", "fin": 96.5},
   {"id": "kitchen", "bench": "MimicGen", "name": "Kitchen", "fin": 98.0},
