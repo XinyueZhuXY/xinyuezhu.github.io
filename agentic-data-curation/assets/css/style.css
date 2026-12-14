@@ -1963,6 +1963,10 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 /* wall of all tasks after the headline: three rows that drift slowly and stop under the pointer */
 .taskwall { padding: 40px 0 56px; overflow: hidden; scroll-margin-top: 56px; }
 .tw-head { text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
+.tw-live { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 16px; padding: 6px 15px 6px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--after); }
+.tw-live span { padding-left: 9px; border-left: 1px solid var(--line2); font-weight: 500; color: var(--ink3); }
+.tw-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--after); animation: tw-pulse 2s ease-out infinite; }
+@keyframes tw-pulse { from { box-shadow: 0 0 0 0 rgba(31, 138, 91, .45); } 70%, to { box-shadow: 0 0 0 9px rgba(31, 138, 91, 0); } }
 .tw-head h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1.04; letter-spacing: -.045em; margin: 0; }
 .tw-head h2 b { font-weight: inherit; color: var(--agent); }
 .tw-head .lede { margin: 14px auto 0; max-width: 620px; }
@@ -1982,4 +1986,4 @@ svg.ld-vis { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin
 .tw-cap strong { flex: none; font-size: 21px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: #7ff0bd; font-variant-numeric: tabular-nums; }
 .tw-cap small { font-size: .66em; margin-left: 1px; }
 @media (max-width: 760px) { .tw-rows, .tw-set { gap: 12px; } .tw-set { padding-right: 12px; } }
-@media (prefers-reduced-motion: reduce) { .tw-track { animation: none; } .tw-row { overflow-x: auto; } .tw-set[aria-hidden] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tw-track, .tw-live i { animation: none; } .tw-row { overflow-x: auto; } .tw-set[aria-hidden] { display: none; } }
