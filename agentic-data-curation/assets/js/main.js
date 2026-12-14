@@ -112,6 +112,22 @@
   }
   function hideTip() { tip.classList.remove("on"); }
 
+  /* ---------- wall of all tasks: three drifting rows of looping clips, from WALL in data.js ---------- */
+  var wallRows = $("#tw-rows");
+  if (wallRows && window.WALL) {
+    wallRows.innerHTML = WALL.map(function (row) {
+      var tiles = function (copy) {
+        return '<ul class="tw-set"' + (copy ? ' aria-hidden="true"' : "") + '>' + row.map(function (r) {
+          var src = "assets/media/wall/" + r.id;
+          return '<li class="tw-tile"><video muted loop playsinline preload="none" poster="' + src + '.jpg" data-src="' + src + '.mp4" aria-hidden="true"></video>' +
+            '<div class="tw-cap"><p><span>' + esc(r.bench) + '</span><b>' + esc(r.name) + '</b></p><strong>' + fmt(r.fin) + '<small>%</small></strong></div></li>';
+        }).join("") + '</ul>';
+      };
+      return '<div class="tw-row"><div class="tw-track">' + tiles(false) + tiles(true) + '</div></div>';
+    }).join("");
+    lazyVideos(wallRows);
+  }
+
   /* ---------- results: dumbbell board ---------- */
   var board = $("#board"), sortBtn = $("#sort-toggle"), curSet = "single", sortByGain = false;
   /* scene counts: single-task 200 held-out scenes per task (2,200 over the 11 tasks); multi-task 50 per task

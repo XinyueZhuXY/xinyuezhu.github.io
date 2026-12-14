@@ -279,3 +279,43 @@ window.RESULTS = {
   }
  }
 };
+
+/* Wall of all tasks, three rows. fin = held-out success in percent. */
+window.WALL = [
+ [
+  {"id": "pouring", "bench": "DexMimicGen", "name": "Pouring", "fin": 99.0},
+  {"id": "lb5", "bench": "LIBERO-Long", "name": "Book in Caddy", "fin": 100.0},
+  {"id": "coffee", "bench": "MimicGen", "name": "Coffee", "fin": 98.5},
+  {"id": "rt_switch", "bench": "RoboTwin 2.0", "name": "Turn Switch", "fin": 92.0},
+  {"id": "door", "bench": "Adroit", "name": "Door", "fin": 100.0},
+  {"id": "lb8", "bench": "LIBERO-Long", "name": "Both Moka Pots on Stove", "fin": 94.0},
+  {"id": "scissor", "bench": "VABAR", "name": "Scissor Hanging", "fin": 97.0},
+  {"id": "lb0", "bench": "LIBERO-Long", "name": "Soup and Sauce in Basket", "fin": 92.0},
+  {"id": "square", "bench": "robomimic", "name": "Square", "fin": 100.0},
+  {"id": "rt_blocks", "bench": "RoboTwin 2.0", "name": "Blocks Ranking by Size", "fin": 92.0}
+ ],
+ [
+  {"id": "plate", "bench": "RoboSimStudio", "name": "Insert Plate", "fin": 95.0},
+  {"id": "lb3", "bench": "LIBERO-Long", "name": "Bowl in Drawer", "fin": 96.0},
+  {"id": "sink", "bench": "RoboCasa", "name": "Pick Counter to Sink", "fin": 96.5},
+  {"id": "kitchen", "bench": "MimicGen", "name": "Kitchen", "fin": 98.0},
+  {"id": "lb4", "bench": "LIBERO-Long", "name": "Two Mugs on Plates", "fin": 98.0},
+  {"id": "drawer", "bench": "DexMimicGen", "name": "Drawer Cleanup", "fin": 98.5},
+  {"id": "rt_bell", "bench": "RoboTwin 2.0", "name": "Click Bell", "fin": 100.0},
+  {"id": "lb7", "bench": "LIBERO-Long", "name": "Soup and Cheese in Basket", "fin": 90.0},
+  {"id": "insertion", "bench": "ALOHA", "name": "Insertion", "fin": 99.5},
+  {"id": "lb2", "bench": "LIBERO-Long", "name": "Moka Pot on Stove", "fin": 94.0}
+ ],
+ [
+  {"id": "bottles", "bench": "RoboTwin 2.0", "name": "Pick Dual Bottles", "fin": 100.0},
+  {"id": "lb9", "bench": "LIBERO-Long", "name": "Mug in Microwave", "fin": 90.0},
+  {"id": "pot", "bench": "SimScale", "name": "Put Pot on Cooktop", "fin": 97.5},
+  {"id": "potato", "bench": "RoboCasa GR-1", "name": "Potato to Microwave", "fin": 95.5},
+  {"id": "lb6", "bench": "LIBERO-Long", "name": "Mug on Plate, Pudding", "fin": 98.0},
+  {"id": "tpa", "bench": "MimicGen", "name": "Three Piece Assembly", "fin": 97.0},
+  {"id": "rt_canpot", "bench": "RoboTwin 2.0", "name": "Move Can to Pot", "fin": 100.0},
+  {"id": "lb1", "bench": "LIBERO-Long", "name": "Cheese and Butter in Basket", "fin": 84.0},
+  {"id": "liftpeg", "bench": "ManiSkill3", "name": "LiftPegUpright", "fin": 98.0},
+  {"id": "tape", "bench": "RoboSimStudio", "name": "Tape in Drawer", "fin": 97.5}
+ ]
+];
