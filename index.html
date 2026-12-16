@@ -17,8 +17,8 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Google Fonts: Lato -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Noto+Serif:wght@400;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap">
   <!-- Font Awesome for the GitHub / cap / Twitter icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -80,9 +80,9 @@
     /* XYZ monogram at the left of the nav bar: small serif caps in a thin frame */
     nav a.monogram {
       margin-right: auto;
-      font-family: 'Source Serif 4', Georgia, serif;
+      font-family: 'Roboto', Verdana, Helvetica, sans-serif;
       font-weight: 600;
-      font-size: 0.9rem !important;
+      font-size: 1rem !important;
       letter-spacing: 0.22em;
       color: #000 !important;
       border: 1.5px solid #000;
@@ -164,11 +164,11 @@
     }
 
     .header .text .name a {
-      color: #333;
+      color: #111;
     }
     /* X, y, Z (her initials): upright, one step bolder than the other letters */
     .header .text .name .x {
-      font-weight: 800;
+      font-weight: 540;
       color: #000;
     }
     .header .text .name a:hover {
@@ -177,7 +177,7 @@
 
     /* Name: classic serif */
     .header .text .name {
-      font-family: 'Noto Serif', Georgia, 'Times New Roman', serif;
+      font-family: 'Roboto', Verdana, Helvetica, sans-serif;
       font-weight: 400;
       letter-spacing: 0;
       margin-bottom: 0.8rem;
@@ -189,7 +189,7 @@
       gap: 0.5em;
     }
     .header .text .name .name-mark {
-      font-family: 'Source Serif 4', Georgia, serif;
+      font-family: 'Roboto', Verdana, Helvetica, sans-serif;
       font-weight: 600;
       font-size: 0.34em;
       letter-spacing: 0.2em;
@@ -413,9 +413,96 @@
     
     .footer-note {
       text-align: center;
-      color: #aaa;
+      color: #707070;
       font-size: 0.98rem;
       margin-top: 8px;
+    }
+
+    /* ========== POLISH (spacing, sizes, contrast) ========== */
+    .header .text .subtitle {
+      color: #333;
+    }
+    .header .text .bio p {
+      line-height: 1.6;
+    }
+    .section-title {
+      margin-top: 44px;
+      font-size: 1.45rem;
+      letter-spacing: -0.005em;
+    }
+    .section-title.updates-title {
+      margin-bottom: 14px;
+    }
+    .section-title.publications-title {
+      margin-bottom: 28px;
+    }
+    ul.updates li {
+      margin-bottom: 2px;
+      line-height: 1.5;
+    }
+    .featured-publication {
+      margin-bottom: 30px;
+    }
+    .featured-publication > div:nth-child(2) {
+      gap: 3px;
+    }
+    .publication .title {
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .publication .authors {
+      color: #222;
+      line-height: 1.5;
+    }
+    .publication .authors sup {
+      line-height: 0;
+    }
+    .publication .venue {
+      color: #444;
+    }
+    .publication .link-list {
+      margin-top: 8px;
+    }
+    /* Uniform thumbnails: every image/video fills the same 16:9 frame */
+    .featured-publication > div:first-child img,
+    .featured-publication > div:first-child video {
+      aspect-ratio: 16 / 9;
+      width: 100% !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      background: #f4f4f4;
+    }
+    .featured-publication > div:first-child img.thumb-contain {
+      object-fit: contain !important;
+      background: #fff;
+      border: 1px solid #eee;
+    }
+
+    /* Updates: dates in their own column, no bullets */
+    ul.updates {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul.updates li {
+      padding-left: 5.1em;
+      text-indent: -5.1em;
+    }
+    ul.updates li > strong:first-child {
+      display: inline-block;
+      width: 5.1em;
+      text-indent: 0;
+      font-weight: 500;
+      color: #555;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      padding: 18px 0 8px;
+      border-top: 1px solid #eaeaea;
+      color: #999;
+      font-size: 0.85rem;
+      text-align: center;
     }
 
     /* ========== RESPONSIVE DESIGN ========== */
@@ -499,6 +586,104 @@
         margin-bottom: 30px;
       }
     }
+
+    /* ================= REDESIGN: simple, clear, clean ================= */
+    body { color: #1a1a1a; padding-top: 72px; }
+    a { color: #2b5aa8; }
+
+    /* narrower column for easier reading */
+    .container { max-width: 1150px; padding: 24px 24px; }
+    nav { max-width: 1150px; border-bottom: 1px solid #f0f0f0; padding: 18px 24px; }
+    nav .nav-container { gap: 26px; }
+    nav .separator { display: none; }
+    nav .nav-container a:not(.monogram) { color: #555; font-size: 0.95rem; }
+    nav .nav-container a:not(.monogram):hover { color: #000; text-decoration: none; }
+
+    /* header */
+    .header { align-items: center; gap: 44px; padding: 20px 0 12px; }
+    .header .image { flex: 0 0 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .contact-email {
+      margin-top: 2px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #333;
+    }
+    .contact-email span span { color: #646b75; }
+    .header .text .name { margin-bottom: 6px; }
+    .header .text .bio p + p { margin-top: 16px; }
+    .header .image img { width: 214px; }
+    .header .text { padding-left: 0 !important; margin-left: 0 !important; }
+    .header .text .subtitle { color: #555; font-size: 0.95rem; }
+    .header .text .bio p { font-size: 1.04rem; line-height: 1.65; color: #222; }
+    .social { margin-top: 22px; }
+    @media (min-width: 769px) {
+      .header .image img { width: 256px; }
+      .header .social a { vertical-align: baseline; }
+      .contact-email, .header .social { line-height: 24px; }
+    }
+    .social a { font-size: 0.99rem; }
+    .social .separator { color: #bbb; margin: 0 6px; }
+
+    /* section headings: small, quiet, no rule */
+    .section-title,
+    .section-title.updates-title,
+    .section-title.publications-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-top: 52px;
+      margin-bottom: 16px;
+    }
+    .section-title.publications-title { margin-bottom: 22px; }
+
+    /* updates */
+    ul.updates li { font-size: 1.03rem; margin-bottom: 4px; line-height: 1.5; color: #222; }
+    ul.updates li > strong:first-child { color: #626970; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+    /* publications */
+    .featured-publication { gap: 32px; margin-bottom: 36px; align-items: flex-start; }
+    .featured-publication > div:first-child { flex: 0 0 270px !important; }
+    .featured-publication > div:first-child img,
+    .featured-publication > div:first-child video { border-radius: 6px; }
+    .featured-publication > div:nth-child(2) { gap: 2px; }
+    .publication .title {
+      color: #111; font-size: 1.12rem; font-weight: 600; line-height: 1.35; margin-bottom: 4px;
+    }
+    a.title:hover { color: #2b5aa8; text-decoration: none; }
+    .publication .authors { font-size: 1rem; color: #444; line-height: 1.5; }
+    .publication .authors strong { color: #111; }
+    .publication .venue { font-size: 1rem; color: #666; }
+    .publication p:not(.authors):not(.venue) { font-size: 1rem !important; color: #444; }
+    .badge { color: #b3372b; font-weight: 600; }
+
+    /* links as quiet text, not buttons */
+    .publication .link-list { gap: 4px 16px; margin-top: 7px; font-size: 0.98rem; }
+    .publication .link-list a {
+      min-height: 0; padding: 0; border: none; background: none;
+      color: #2b5aa8; font-weight: 400; line-height: 1.5;
+    }
+    .publication .link-list a:hover,
+    .publication .link-list a:focus-visible {
+      background: none; color: #2b5aa8; text-decoration: underline; transform: none;
+    }
+
+    .site-footer { margin-top: 40px; border-top: 1px solid #f0f0f0; color: #707070; }
+
+    @media (max-width: 768px) {
+      .container { padding: 12px 18px; }
+      nav .nav-container { justify-content: center; gap: 20px; }
+      .header { gap: 32px; padding: 14px 0 6px; }
+      .header .image { flex: none; width: 100%; }
+      .header .image img { width: 160px; }
+      .header .text { margin-top: 0; }
+      .header .text .bio { text-align: left; }
+      .section-title.updates-title, .section-title.publications-title { margin-top: 36px; }
+      .featured-publication { gap: 14px; }
+      .publication .link-list a { min-height: 32px; }
+      .featured-publication > div:first-child { flex: none !important; width: 100%; }
+    }
   </style>
 </head>
 
@@ -523,7 +708,10 @@
       </div>
       <div class="text">
         <p class="name"><a href="https://xinyuezhu.com/"><span class="x">X</span>in<span class="x">y</span>ue <span class="x">Z</span>hu</a><span class="name-mark" aria-hidden="true">XYZ</span></p>
-        <p class="subtitle">Email: xinyuezhu [at] berkeley [dot] edu</p>
+        <p class="contact-email">
+          Email:
+          <span>xinyuezhu <span>[at]</span> berkeley <span>[dot]</span> edu</span>
+        </p>
         <div class="bio">
           <p>
           I am a first-year Computer Science Ph.D. student in <a href="https://bair.berkeley.edu/">Berkeley Artificial Intelligence Research (BAIR)</a>, advised by <a href="https://goldberg.berkeley.edu/">Prof. Ken Goldberg</a>. 
@@ -532,7 +720,7 @@
           I also interned at <a href="https://scenix.ai/">SceniX</a> (acquired by <a href="https://www.worldlabs.ai/">World Labs</a> and <a href="https://www.amd.com/">AMD</a>).
           </p>
           
-          <p style="margin-top: 0.95rem;">
+          <p>
             My research focuses on agentic robotics, simulation, and robot manipulation.
           </p>
 
@@ -593,7 +781,7 @@
             </video>
           </div>
           <div>
-            <a href="https://robosimstudio.github.io/" class="title" target="_blank">RoboSimStudio: An Interactive Toolkit for Human and Agent Rapid Real2Sim of Robot Manipulation Tasks</a>
+            <a href="https://robosimstudio.github.io/" class="title" target="_blank">RoboSimStudio: An Interactive Toolkit for Rapid Real2Sim of Robot Manipulation Tasks</a>
             <p class="authors">Kaiyuan Chen*, Shuangyu Xie*, Uksang Yoo*, <strong>Xinyue Zhu</strong>, Cael Magner, Alvin Zhu, Daehwa Kim, Eric Heiden, Erwin Coumans, Miles Macklin, Spencer Huang, Ken Goldberg</p>
             <p style="font-size: 0.98rem; margin: 0;">
               <span class="badge">Best Paper Finalist</span>at <strong>CoRL 2026</strong> PhysWM Workshop
@@ -776,7 +964,7 @@
       <div class="section">
         <div class="publication featured-publication">
           <div style="flex:0 0 27%;">
-            <img src="videos/latin.png" alt="Latin Square" style="width:100%; border-radius:10px; max-height:250px; object-fit:cover;">
+            <img src="videos/latin.png" alt="Latin Square" class="thumb-contain" style="width:100%; border-radius:10px; max-height:250px; object-fit:cover;">
           </div>
           <div>
             <a href="#" class="title">Uniquely Completable And Critical Subsets of the Integer Addition Table</a>
@@ -788,6 +976,8 @@
           </div>
         </div>
       </div>
+
+      <footer class="site-footer">© 2026 Xinyue Zhu</footer>
 
     </div>
   </div>
