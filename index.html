@@ -263,6 +263,9 @@
     }
 
     /* ========== UPDATES STYLING ========== */
+    ul.updates li.more-update[hidden] { display:none !important; }
+    .updates-toggle { background:none; border:0; padding:4px 0; color:#888; font:inherit; font-size:0.9rem; cursor:pointer; }
+    .updates-toggle:hover { color:#111; }
     ul.updates {
       margin: 0;
       padding-left: 16px;
@@ -746,17 +749,39 @@
       <div class="section">
         <ul class="updates">
           <li><strong>Dec 2026:</strong> Our agentic robotics works are featured in <a href="https://www.nytimes.com/2026/12/17/science/intelligent-robots-ai.html" target="_blank">The New York Times</a>! 📰</li>
+          <li><strong>Dec 2026:</strong> I released my first Ph.D. project, <a href="https://yolandaxzhu.com/agentic-data-curation/" target="_blank">Agentic Data Curation</a>!</li>
           <li><strong>Nov 2026:</strong> Our <a href="https://github.com/robosimstudio/robosimstudio" target="_blank">RoboSimStudio</a> passed 500 ⭐ on GitHub. Thanks for everyone's great interest! 🙏</li>
           <li><strong>Aug 2026:</strong> I started my Ph.D. at <a href="https://bair.berkeley.edu/" target="_blank">UC Berkeley</a> with <a href="https://goldberg.berkeley.edu/" target="_blank">Prof. Ken Goldberg</a>! 🐻</li>
           <li><strong>Apr 2026:</strong> I was awarded the <a href="https://nsfgrfp.org/" target="_blank">NSF GRFP Fellowship</a>! 🎊</li>
-          <li><strong>Nov 2025:</strong> I started my internship as a Robotics Researcher at <a href="https://scenix.ai/" target="_blank">SceniX</a>!</li>
-          <li><strong>Sep 2025:</strong> Our paper <a href="https://binghao-huang.github.io/touch_in_the_wild/" target="_blank">Touch in the Wild</a> is accepted to NeurIPS!</li>
-          <li><strong>May 2025:</strong> Graduated with my Bachelor's Degree in Computer Science at Columbia. 🎉</li>
+          <li class="more-update" hidden><strong>Nov 2025:</strong> I started my internship as a Robotics Researcher at <a href="https://scenix.ai/" target="_blank">SceniX</a>!</li>
+          <li class="more-update" hidden><strong>Sep 2025:</strong> Our paper <a href="https://binghao-huang.github.io/touch_in_the_wild/" target="_blank">Touch in the Wild</a> is accepted to NeurIPS!</li>
+          <li class="more-update" hidden><strong>May 2025:</strong> Graduated with my Bachelor's Degree in Computer Science at Columbia. 🎉</li>
         </ul>
+        <button type="button" class="updates-toggle" onclick="var h=document.querySelectorAll('.more-update'),o=h[0].hidden;h.forEach(function(e){e.hidden=!o});this.textContent=o?'Show less':'Show more';">Show more</button>
       </div>
 
       <!-- ========== PUBLICATIONS ========== -->
-      <h2 class="section-title publications-title" id="publications">Publications <span class="prev-name">I have published under the name Xinyue Zhu.</span></h2>
+      <h2 class="section-title publications-title" id="publications">Publications &amp; Press <span class="prev-name">I have published under the name Xinyue Zhu.</span></h2>
+
+      <!-- Press: The New York Times -->
+      <div class="section">
+        <div class="publication featured-publication">
+          <div style="flex:0 0 27%;">
+            <img src="images/nyt_collage.jpg" alt="Robots at the AUTOLab in The New York Times" width="100%" style="border-radius:10px; display:block;">
+          </div>
+          <div>
+            <a href="https://www.nytimes.com/2026/12/17/science/intelligent-robots-ai.html" class="title" target="_blank">Arm Race: Inside the Labs Trying to Build Intelligent Robots</a>
+            <p class="authors">AUTOLab Team</p>
+            <p class="venue">The New York Times, Dec 2026</p>
+            <p style="font-size: 0.98rem; margin: 0;">
+              Our agentic robotics work at the Berkeley AUTOLab, where coding agents write, test and improve robot programs, featured in The New York Times.
+            </p>
+            <p class="link-list">
+              <a href="https://www.nytimes.com/2026/12/17/science/intelligent-robots-ai.html" target="_blank">article</a>
+            </p>
+          </div>
+        </div>
+      </div>
 
       <!-- Publication -1: Agentic Data Curation -->
       <div class="section">
